@@ -4,7 +4,7 @@ import com.crosemont.workouttracker.model.Exercice
 import com.crosemont.workouttracker.model.Seance
 
 // Contrat MVP pour l'écran Détail d'une séance
-class ExerciceContract {
+interface ExerciceContract {
     interface View {
         fun afficherSeance(seance: Seance)
         fun afficherExercices(liste: List<Exercice>)
