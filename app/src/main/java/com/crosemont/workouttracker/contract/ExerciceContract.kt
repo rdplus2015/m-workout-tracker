@@ -1,0 +1,22 @@
+package com.crosemont.workouttracker.contract
+
+import com.crosemont.workouttracker.model.Exercice
+import com.crosemont.workouttracker.model.Seance
+
+// Contrat MVP pour l'écran Détail d'une séance
+class ExerciceContract {
+    interface View {
+        fun afficherSeance(seance: Seance)
+        fun afficherExercices(liste: List<Exercice>)
+        fun afficherErreur(message: String)
+        fun fermerEcran()
+    }
+
+    interface Presenter {
+        fun chargerSeance(id: Long)
+        fun sauvegarderSeance(nom: String, date: String, duree: Int)
+        fun ajouterExercice(nom: String, series: Int, reps: Int, poids: Double?)
+        fun supprimerExercice(id: Long)
+    }
+}
+
