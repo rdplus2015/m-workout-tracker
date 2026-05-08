@@ -4,11 +4,18 @@ import com.crosemont.workouttracker.model.Exercice
 import com.crosemont.workouttracker.model.Seance
 
 // Contrat MVP pour l'écran Détail d'une séance
-interface ExerciceContract {
+interface DetailSeanceContract {
+
+    sealed class MessageErreur {
+        data object NomVide : MessageErreur()
+        data object DureeInvalide : MessageErreur()
+        data object NomExerciceVide : MessageErreur()
+    }
+
     interface View {
         fun afficherSeance(seance: Seance)
         fun afficherExercices(liste: List<Exercice>)
-        fun afficherErreur(message: String)
+        fun afficherErreur(message: MessageErreur)
         fun fermerEcran()
     }
 
@@ -19,4 +26,3 @@ interface ExerciceContract {
         fun supprimerExercice(id: Long)
     }
 }
-
