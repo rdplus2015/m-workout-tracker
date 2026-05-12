@@ -1,3 +1,7 @@
+// Code généré à l'aide de Claude (Anthropic)
+// Description : Tests unitaires JUnit4 avec Mockito — mock de la Vue et du Repository,
+// patron whenever/verify (Arrange/Act/Assert) pour chargerSeances, supprimerSeance et rechercherSeance
+
 package com.crosemont.workouttracker.presenter
 
 import com.crosemont.workouttracker.contract.SeanceContract
