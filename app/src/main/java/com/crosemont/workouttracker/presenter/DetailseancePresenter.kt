@@ -5,6 +5,7 @@ import com.crosemont.workouttracker.model.DetailSeance
 import com.crosemont.workouttracker.model.Seance
 import com.crosemont.workouttracker.model.database.WorkoutRepository
 
+// Important : certaines fonctions ont été développées avec l’aide de l’intelligence artificielle Gemini de Google.
 // Gère la logique métier de l'écran détail d'une séance
 class DetailSeancePresenter(
     private val vue: DetailSeanceContract.View,
