@@ -1,9 +1,34 @@
-<resources xmlns:tools="http://schemas.android.com/tools">
-    <!-- Base application theme. -->
-    <style name="Base.Theme.WorkoutTracker" parent="Theme.Material3.DayNight.NoActionBar">
-        <!-- Customize your light theme here. -->
-        <!-- <item name="colorPrimary">@color/my_light_primary</item> -->
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.WorkoutTracker" parent="Theme.MaterialComponents.Light.DarkActionBar">
+        <item name="colorPrimary">@color/vert_fonce</item>
+        <item name="colorPrimaryDark">@color/vert_accent</item>
+        <item name="colorAccent">@color/vert_moyen</item>
+        <item name="colorPrimaryVariant">@color/vert_accent</item>
+        <item name="colorOnPrimary">@color/texte_blanc</item>
+        <item name="colorSecondary">@color/vert_moyen</item>
+        <item name="colorOnSecondary">@color/texte_blanc</item>
+        <item name="android:windowBackground">@color/fond_app</item>
+        <item name="android:statusBarColor">@color/vert_accent</item>
     </style>
 
-    <style name="Theme.WorkoutTracker" parent="Base.Theme.WorkoutTracker" />
+    <!-- Style pour les boutons -->
+    <style name="BoutonPrincipal" parent="Widget.MaterialComponents.Button">
+        <item name="backgroundTint">@color/vert_fonce</item>
+        <item name="android:textColor">@color/texte_blanc</item>
+        <item name="cornerRadius">8dp</item>
+    </style>
+
+    <!-- Style pour les champs de saisie -->
+    <style name="ChampSaisie" parent="Widget.MaterialComponents.TextInputLayout.OutlinedBox">
+        <item name="boxStrokeColor">@color/vert_fonce</item>
+        <item name="hintTextColor">@color/vert_fonce</item>
+    </style>
+
+    <!-- Style pour les cartes -->
+    <style name="CarteSeance" parent="Widget.MaterialComponents.CardView">
+        <item name="cardElevation">4dp</item>
+        <item name="cardCornerRadius">8dp</item>
+        <item name="cardBackgroundColor">@color/fond_carte</item>
+    </style>
 </resources>

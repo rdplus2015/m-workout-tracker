@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.coordinatorlayout.widget.CoordinatorLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/fond_app">
+
+    <!-- Barre du haut avec titre et recherche -->
+    <com.google.android.material.appbar.AppBarLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:theme="@style/ThemeOverlay.MaterialComponents.Dark.ActionBar">
+
+        <com.google.android.material.appbar.MaterialToolbar
+            android:id="@+id/toolbar"
+            android:layout_width="match_parent"
+            android:layout_height="?attr/actionBarSize"
+            android:background="@color/vert_fonce"
+            app:title="Mes séances"
+            app:titleTextColor="@color/texte_blanc" />
+
+        <!-- Barre de recherche -->
+        <com.google.android.material.textfield.TextInputLayout
+            style="@style/ChampSaisie"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_margin="8dp"
+            android:background="@color/vert_fonce"
+            app:boxBackgroundColor="@color/vert_fonce"
+            app:boxStrokeColor="@color/vert_clair"
+            app:hintTextColor="@color/vert_clair">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/editRecherche"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="Rechercher une séance..."
+                android:inputType="text"
+                android:textColor="@color/texte_blanc"
+                android:textColorHint="@color/vert_clair" />
+
+        </com.google.android.material.textfield.TextInputLayout>
+
+    </com.google.android.material.appbar.AppBarLayout>
+
+    <!-- Liste des séances -->
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/recyclerSeances"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:padding="8dp"
+        android:clipToPadding="false"
+        app:layout_behavior="@string/appbar_scrolling_view_behavior" />
+
+    <!-- Bouton Ajouter -->
+    <com.google.android.material.floatingactionbutton.FloatingActionButton
+        android:id="@+id/fabAjouter"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom|end"
+        android:layout_margin="16dp"
+        android:contentDescription="Ajouter une séance"
+        android:src="@android:drawable/ic_input_add"
+        app:backgroundTint="@color/vert_fonce"
+        app:tint="@color/texte_blanc" />
+
+</androidx.coordinatorlayout.widget.CoordinatorLayout>
