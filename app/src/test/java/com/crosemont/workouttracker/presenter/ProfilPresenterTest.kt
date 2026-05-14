@@ -1,3 +1,6 @@
+// Code généré à l'aide de Claude (Anthropic)
+// Tests unitaires du ProfilPresente
+
 package com.crosemont.workouttracker.presenter
 
 import com.crosemont.workouttracker.contract.ProfilContract
@@ -13,8 +16,7 @@ import org.mockito.kotlin.never
 import org.mockito.kotlin.verify
 import org.mockito.kotlin.whenever
 
-// Tests unitaires du ProfilPresenter — tourne sur JVM locale, sans émulateur
-// Couche : Présentateur (MVP) — Lawens
+
 @RunWith(MockitoJUnitRunner::class)
 class ProfilPresenterTest {
 

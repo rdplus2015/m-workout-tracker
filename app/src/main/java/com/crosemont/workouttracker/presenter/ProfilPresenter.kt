@@ -1,3 +1,5 @@
+// Note : certaines fonctions ont été écrites avec l'aide de l'IA (Claude AI)
+
 package com.crosemont.workouttracker.presenter
 
 import com.crosemont.workouttracker.contract.ProfilContract
@@ -5,7 +7,7 @@ import com.crosemont.workouttracker.model.Profil
 import com.crosemont.workouttracker.model.database.WorkoutRepository
 
 // Logique de l'écran Profil utilisateur
-// Note : certaines fonctions ont été écrites avec l'aide de l'IA (Claude AI)
+
 
 class ProfilPresenter(
     private val vue: ProfilContract.View,

@@ -1,6 +1,5 @@
 // ============================================================
 // GÉNÉRÉ AVEC ASSISTANCE IA — GitHub Copilot / Claude
-// Révisé et validé par : Noémie Gil
 // ============================================================
 
 package com.crosemont.workouttracker.presenter

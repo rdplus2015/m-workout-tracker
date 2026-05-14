@@ -1,9 +1,11 @@
+// Encapsule toutes les préférences de l'application
+// Code généré à l'aide de Claude IA
+
 package com.crosemont.workouttracker.model.preferences
 
 import android.content.Context
 
-// Encapsule toutes les préférences de l'application
-// Code généré à l'aide de Claude IA
+
 class WorkoutSettings(context: Context) {
 
     companion object {

@@ -1,4 +1,7 @@
 package com.crosemont.workouttracker.presenter
+// Code généré à l'aide de Claude (Anthropic)
+// Tests unitaires du StatsPresenter
+
 
 import com.crosemont.workouttracker.contract.StatsContract
 import com.crosemont.workouttracker.model.StatistiqueExercice
@@ -13,9 +16,7 @@ import org.mockito.junit.MockitoJUnitRunner
 import org.mockito.kotlin.any
 import org.mockito.kotlin.verify
 import org.mockito.kotlin.whenever
-
-// Tests unitaires du StatsPresenter — tourne sur JVM locale, sans émulateur
-// Couche : Présentateur (MVP) — Lawens
+import org.junit.Assert.*
 @RunWith(MockitoJUnitRunner::class)
 class StatsPresenterTest {
 
@@ -69,12 +70,7 @@ class StatsPresenterTest {
             }
         )
     }
-}
-
-// Test de logique pure — formule 1RM sans mock
-class UnRepMaxTest {
-
-    // Test 4 — formule Epley : poids=80.0, reps=10 → 1RM ≈ 106.67
+    // Test 4: vérifie que la formule mathématique poids * (1 + reps / 30.0) donne le bon résultat.
     @Test
     fun `calcul 1RM avec poids 80 et 10 repetitions`() {
         val poids = 80.0
