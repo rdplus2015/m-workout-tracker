@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.card.MaterialCardView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_margin="4dp"
+    app:cardElevation="3dp"
+    app:cardCornerRadius="8dp"
+    app:cardBackgroundColor="@color/fond_carte"
+    app:strokeColor="@color/vert_clair"
+    app:strokeWidth="1dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:padding="14dp"
+        android:gravity="center_vertical">
+
+        <!-- Indicateur vert -->
+        <View
+            android:layout_width="4dp"
+            android:layout_height="40dp"
+            android:background="@color/vert_fonce"
+            android:layout_marginEnd="12dp" />
+
+        <TextView
+            android:id="@+id/txtStat"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textSize="14sp"
+            android:textColor="@color/texte_principal"
+            android:text="Squat : meilleur poids = 100.0 kg" />
+
+    </LinearLayout>
+
+</com.google.android.material.card.MaterialCardView>
