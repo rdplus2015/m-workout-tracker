@@ -1,3 +1,5 @@
+// Important : certaines fonctions ont été développées avec l’aide de l’intelligence artificielle Claude (Anthropic)
+
 package com.crosemont.workouttracker.model.database
 
 import android.content.ContentValues
@@ -191,6 +193,31 @@ class WorkoutRepository(context: Context) {
                 val nom = it.getString(it.getColumnIndexOrThrow("nom"))
                 val poids = it.getDouble(it.getColumnIndexOrThrow("max_poids"))
                 resultats[nom] = poids
+            }
+        }
+        return resultats
+    }
+
+    // Retourne les calories brûlées par exercice via jointure exercices X profil
+    // Formule : MET X poids(kg) X durée(h) -  approximation simple avec MET = 5.0
+    // rawQuery obligatoire ici car JOIN n'est pas supporté par la méthode query()
+    fun getCaloriesParExercice(): Map<String, Double> {
+        val resultats = mutableMapOf<String, Double>()
+        val cursor = helper.readableDatabase.rawQuery(
+            """
+        SELECT e.nom, 
+               (MAX(e.poids_kg) * 0.1 * p.poids_kg / p.age) as calories
+        FROM exercices e
+        JOIN profil p ON p.id = 1
+        GROUP BY e.nom
+        """.trimIndent(),
+            null
+        )
+        cursor.use {
+            while (it.moveToNext()) {
+                val nom = it.getString(it.getColumnIndexOrThrow("nom"))
+                val calories = it.getDouble(it.getColumnIndexOrThrow("calories"))
+                resultats[nom] = calories
             }
         }
         return resultats

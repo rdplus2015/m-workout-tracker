@@ -1,3 +1,5 @@
+// Important : certaines fonctions ont été développées avec l’aide de l’intelligence artificielle Gemini de Google.
+
 package com.crosemont.workouttracker.presenter
 
 import com.crosemont.workouttracker.contract.DetailSeanceContract
@@ -5,7 +7,6 @@ import com.crosemont.workouttracker.model.DetailSeance
 import com.crosemont.workouttracker.model.Seance
 import com.crosemont.workouttracker.model.database.WorkoutRepository
 
-// Important : certaines fonctions ont été développées avec l’aide de l’intelligence artificielle Gemini de Google.
 // Gère la logique métier de l'écran détail d'une séance
 class DetailSeancePresenter(
     private val vue: DetailSeanceContract.View,
@@ -30,26 +31,24 @@ class DetailSeancePresenter(
 
     // Sauvegarde une nouvelle séance
     override fun sauvegarderSeance(nom: String, date: String, duree: Int) {
-
-        // Validation du nom
         if (nom.isBlank()) {
             vue.afficherErreur(DetailSeanceContract.MessageErreur.NomVide)
             return
         }
-
-        // Validation de la durée
         if (duree < 0) {
             vue.afficherErreur(DetailSeanceContract.MessageErreur.DureeInvalide)
             return
         }
 
-        val seance = Seance(
-            nom = nom,
-            date = date,
-            duree_min = duree
-        )
-
-        repository.insererSeance(seance)
+        if (seanceIdCourant == 0L) {
+            // Mode création - nouvelle séance
+            val seance = Seance(nom = nom, date = date, duree_min = duree)
+            repository.insererSeance(seance)
+        } else {
+            // Mode modification - séance existante
+            val seance = Seance(id = seanceIdCourant, nom = nom, date = date, duree_min = duree)
+            repository.mettreAJourSeance(seance)
+        }
 
         vue.fermerEcran()
     }

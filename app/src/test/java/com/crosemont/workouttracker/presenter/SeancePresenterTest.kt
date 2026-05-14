@@ -16,8 +16,7 @@ import org.mockito.kotlin.verify
 import org.mockito.kotlin.whenever
 import org.junit.runner.RunWith
 
-// Tests unitaires du SeancePresenter — tourne sur JVM locale, sans émulateur
-// Couche : Présentateur (MVP) — Ridi
+
 @RunWith(MockitoJUnitRunner::class)
 class SeancePresenterTest {
 

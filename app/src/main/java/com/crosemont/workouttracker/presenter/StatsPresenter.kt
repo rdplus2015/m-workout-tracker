@@ -1,3 +1,5 @@
+// Note : certaines fonctions ont été écrites avec l'aide de l'IA (Claude IA)
+
 package com.crosemont.workouttracker.presenter
 
 import com.crosemont.workouttracker.contract.StatsContract
@@ -6,7 +8,6 @@ import com.crosemont.workouttracker.model.database.WorkoutRepository
 import com.crosemont.workouttracker.model.preferences.WorkoutSettings
 
 // Orchestre la logique de l'écran Statistiques
-// Note : certaines fonctions ont été écrites avec l'aide de l'IA (Claude IA)
 class StatsPresenter(
     private val vue: StatsContract.View,
     private val repository: WorkoutRepository,
@@ -27,15 +28,16 @@ class StatsPresenter(
         // Conversion Map<nom, poids>  List<StatistiqueExercice>
         // Formule 1RM de Epley : poids x (1 + reps / 30.0)
         // Approximation : reps fixé à 10 car non disponible dans la Map
+        val caloriesParExercice = repository.getCaloriesParExercice()
+
         statsEnMemoire = poidsParExercice.map { (nom, poids) ->
             StatistiqueExercice(
                 nomExercice = nom,
                 meilleurPoids = poids,
                 unRM = poids * (1 + 10 / 30.0),
-                caloriesBrulees = poids * 0.1
+                caloriesBrulees = caloriesParExercice[nom] ?: 0.0
             )
         }
-
         vue.afficherStats(statsEnMemoire)
     }
 
