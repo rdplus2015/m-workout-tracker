@@ -2,7 +2,7 @@ package com.crosemont.workouttracker.model
 
 
 // Modèle représentant un exercice dans une séance
-data class Exercice(
+data class DetailSeance(
     val id: Long = 0,               // Clé primaire SQLite
     val seance_id: Long,            // Clé étrangère vers Seance
     val nom: String,

@@ -2,7 +2,7 @@ package com.crosemont.workouttracker.model.database
 
 import android.content.ContentValues
 import android.content.Context
-import com.crosemont.workouttracker.model.Exercice
+import com.crosemont.workouttracker.model.DetailSeance
 import com.crosemont.workouttracker.model.Profil
 import com.crosemont.workouttracker.model.Seance
 import android.database.sqlite.SQLiteDatabase
@@ -96,26 +96,26 @@ class WorkoutRepository(context: Context) {
 
     // EXERCICES
 
-    fun insererExercice(exercice: Exercice): Long {
+    fun insererExercice(detailSeance: DetailSeance): Long {
         val values = ContentValues().apply {
-            put("seance_id", exercice.seance_id)
-            put("nom", exercice.nom)
-            put("series", exercice.series)
-            put("repetitions", exercice.repetitions)
-            put("poids_kg", exercice.poids_kg)
+            put("seance_id", detailSeance.seance_id)
+            put("nom", detailSeance.nom)
+            put("series", detailSeance.series)
+            put("repetitions", detailSeance.repetitions)
+            put("poids_kg", detailSeance.poids_kg)
         }
         return helper.writableDatabase.insert("exercices", null, values)
     }
 
-    fun obtenirExercicesDeSeance(seanceId: Long): List<Exercice> {
-        val exercices = mutableListOf<Exercice>()
+    fun obtenirExercicesDeSeance(seanceId: Long): List<DetailSeance> {
+        val detailSeances = mutableListOf<DetailSeance>()
         val cursor = helper.readableDatabase.query(
             "exercices", null, "seance_id = ?", arrayOf(seanceId.toString()), null, null, null
         )
         cursor.use {
             while (it.moveToNext()) {
-                exercices.add(
-                    Exercice(
+                detailSeances.add(
+                    DetailSeance(
                         id = it.getLong(it.getColumnIndexOrThrow("id")),
                         seance_id = it.getLong(it.getColumnIndexOrThrow("seance_id")),
                         nom = it.getString(it.getColumnIndexOrThrow("nom")),
@@ -127,18 +127,18 @@ class WorkoutRepository(context: Context) {
                 )
             }
         }
-        return exercices
+        return detailSeances
     }
 
-    fun mettreAJourExercice(exercice: Exercice): Boolean {
+    fun mettreAJourExercice(detailSeance: DetailSeance): Boolean {
         val values = ContentValues().apply {
-            put("nom", exercice.nom)
-            put("series", exercice.series)
-            put("repetitions", exercice.repetitions)
-            put("poids_kg", exercice.poids_kg)
+            put("nom", detailSeance.nom)
+            put("series", detailSeance.series)
+            put("repetitions", detailSeance.repetitions)
+            put("poids_kg", detailSeance.poids_kg)
         }
         return helper.writableDatabase.update(
-            "exercices", values, "id = ?", arrayOf(exercice.id.toString())
+            "exercices", values, "id = ?", arrayOf(detailSeance.id.toString())
         ) > 0
     }
 
