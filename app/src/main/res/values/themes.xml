@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Ce fichier a été généré avec l'aide de l'IA (Claude, Anthropic) -->
+
 <resources>
-    <style name="Theme.WorkoutTracker" parent="Theme.MaterialComponents.Light.DarkActionBar">
+    <style name="Theme.WorkoutTracker" parent="Theme.MaterialComponents.Light.NoActionBar">
         <item name="colorPrimary">@color/vert_fonce</item>
         <item name="colorPrimaryDark">@color/vert_accent</item>
         <item name="colorAccent">@color/vert_moyen</item>

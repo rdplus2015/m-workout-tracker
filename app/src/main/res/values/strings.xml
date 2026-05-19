@@ -1,3 +1,19 @@
 <resources>
     <string name="app_name">workoutTracker</string>
+    <!-- Ce fichier a été généré avec l'aide de l'IA (Claude, Anthropic) -->
+    <!-- Écran 1 — Séances -->
+    <string name="titre_seances">Mes séances</string>
+    <string name="hint_recherche">Rechercher une séance…</string>
+    <string name="desc_fab_ajouter">Ajouter une séance</string>
+    <string name="titre_supprimer_seance">Supprimer la séance ?</string>
+    <string name="msg_supprimer_seance">Cette action supprimera aussi tous les exercices de cette séance.</string>
+    <string name="btn_supprimer">Supprimer</string>
+    <string name="btn_annuler">Annuler</string>
+    <string name="format_duree">%d min</string>
+    <string name="extra_seance_id">SEANCE_ID</string>
+    <!-- Messages d'erreur — SeanceActivity -->
+    <string name="erreur_chargement">Erreur lors du chargement des séances.</string>
+    <string name="erreur_suppression">Erreur lors de la suppression.</string>
+    <string name="aucun_resultat">Aucun résultat trouvé.</string>
 </resources>
+
