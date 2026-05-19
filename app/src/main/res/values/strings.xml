@@ -52,5 +52,12 @@
     <string name="erreur_profil_nom_vide">Le nom ne peut pas être vide.</string>
     <string name="erreur_profil_poids_invalide">Le poids doit être supérieur à 0.</string>
     <string name="erreur_profil_age_invalide">L\'âge doit être supérieur à 0.</string>
+
+    <!-- Écran 3b — Statistiques -->
+    <string name="titre_stats">Statistiques</string>
+    <string name="hint_filtre_exercice">Filtrer par exercice</string>
+    <!-- Messages d'erreur — StatsActivity -->
+    <string name="erreur_stats_chargement">Erreur lors du chargement des statistiques.</string>
+    <string name="erreur_stats_aucun_resultat">Aucune statistique disponible. Ajoutez des exercices avec des poids.</string>
 </resources>
 
