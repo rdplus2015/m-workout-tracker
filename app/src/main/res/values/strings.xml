@@ -31,6 +31,8 @@
     <string name="hint_repetitions">Répétitions</string>
     <string name="hint_poids">Poids (kg) — optionnel</string>
     <string name="btn_valider">Ajouter</string>
+    <string name="label_infos_seance">Informations de la séance</string>
+
     <!-- Messages d'erreur — DetailSeanceActivity -->
     <string name="erreur_nom_vide">Le nom de la séance ne peut pas être vide.</string>
     <string name="erreur_duree_invalide">La durée doit être un nombre positif.</string>

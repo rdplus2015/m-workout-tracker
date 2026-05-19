@@ -12,6 +12,7 @@ import com.crosemont.workouttracker.model.DetailSeance
 import com.crosemont.workouttracker.model.Seance
 import com.crosemont.workouttracker.model.database.WorkoutRepository
 import com.crosemont.workouttracker.presenter.DetailSeancePresenter
+import com.crosemont.workouttracker.R
 
 // Écran 2- Détail d'une séance
 class DetailSeanceActivity : AppCompatActivity(), DetailSeanceContract.View {
@@ -58,6 +59,9 @@ class DetailSeanceActivity : AppCompatActivity(), DetailSeanceContract.View {
         binding.btnAfficherFormulaireExercice.setOnClickListener {
             binding.carteFormulaireExercice.visibility = View.VISIBLE
             binding.btnAfficherFormulaireExercice.visibility = View.GONE
+            binding.carteFormulaireExercice.post {
+                binding.scrollView.smoothScrollTo(0, binding.carteFormulaireExercice.bottom)
+            }
         }
 
         // Bouton Annuler dans le formulaire
