@@ -15,5 +15,9 @@
     <string name="erreur_chargement">Erreur lors du chargement des séances.</string>
     <string name="erreur_suppression">Erreur lors de la suppression.</string>
     <string name="aucun_resultat">Aucun résultat trouvé.</string>
+
+
+    <!-- Écran 2 — Détails Séances -->
+
 </resources>
 
