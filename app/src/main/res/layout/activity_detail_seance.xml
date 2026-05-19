@@ -4,18 +4,20 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:fitsSystemWindows="true"
     android:background="@color/fond_app">
 
     <com.google.android.material.appbar.AppBarLayout
         android:layout_width="match_parent"
-        android:layout_height="wrap_content">
+        android:layout_height="wrap_content"
+        android:fitsSystemWindows="true">
 
         <com.google.android.material.appbar.MaterialToolbar
             android:id="@+id/toolbar"
             android:layout_width="match_parent"
             android:layout_height="?attr/actionBarSize"
             android:background="@color/vert_fonce"
-            app:title="Détail de la séance"
+            app:title="@string/titre_detail_seance"
             app:titleTextColor="@color/texte_blanc"
             app:navigationIcon="@android:drawable/ic_media_previous"
             app:navigationIconTint="@color/texte_blanc" />
@@ -23,8 +25,10 @@
     </com.google.android.material.appbar.AppBarLayout>
 
     <androidx.core.widget.NestedScrollView
+        android:id="@+id/scrollView"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
+        android:fillViewport="true"
         app:layout_behavior="@string/appbar_scrolling_view_behavior">
 
         <LinearLayout
@@ -51,58 +55,49 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Informations de la séance"
+                        android:text="@string/label_infos_seance"
                         android:textSize="14sp"
                         android:textColor="@color/vert_fonce"
                         android:textStyle="bold"
                         android:layout_marginBottom="12dp" />
 
-                    <!-- Nom de la séance -->
                     <com.google.android.material.textfield.TextInputLayout
                         style="@style/ChampSaisie"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginBottom="8dp"
-                        android:hint="Nom de la séance">
-
+                        android:hint="@string/hint_nom_seance">
                         <com.google.android.material.textfield.TextInputEditText
                             android:id="@+id/editNomSeance"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:inputType="text" />
-
                     </com.google.android.material.textfield.TextInputLayout>
 
-                    <!-- Date -->
                     <com.google.android.material.textfield.TextInputLayout
                         style="@style/ChampSaisie"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginBottom="8dp"
-                        android:hint="Date (YYYY-MM-DD)">
-
+                        android:hint="@string/hint_date_seance">
                         <com.google.android.material.textfield.TextInputEditText
                             android:id="@+id/editDateSeance"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:inputType="date" />
-
                     </com.google.android.material.textfield.TextInputLayout>
 
-                    <!-- Durée -->
                     <com.google.android.material.textfield.TextInputLayout
                         style="@style/ChampSaisie"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginBottom="12dp"
-                        android:hint="Durée (minutes)">
-
+                        android:hint="@string/hint_duree_seance">
                         <com.google.android.material.textfield.TextInputEditText
                             android:id="@+id/editDureeSeance"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:inputType="number" />
-
                     </com.google.android.material.textfield.TextInputLayout>
 
                     <com.google.android.material.button.MaterialButton
@@ -110,30 +105,28 @@
                         style="@style/BoutonPrincipal"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="Sauvegarder la séance" />
+                        android:text="@string/btn_sauvegarder_seance" />
 
                 </LinearLayout>
-
             </com.google.android.material.card.MaterialCardView>
 
             <!-- Section exercices -->
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Exercices"
+                android:text="@string/titre_exercices"
                 android:textSize="18sp"
                 android:textStyle="bold"
                 android:textColor="@color/texte_principal"
                 android:layout_marginBottom="8dp" />
 
-            <!-- Liste des exercices -->
             <androidx.recyclerview.widget.RecyclerView
                 android:id="@+id/recyclerExercices"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:nestedScrollingEnabled="false" />
 
-            <!-- Formulaire ajout exercice — caché par défaut (GONE) -->
+            <!-- Formulaire ajout exercice — caché par défaut -->
             <com.google.android.material.card.MaterialCardView
                 android:id="@+id/carteFormulaireExercice"
                 android:layout_width="match_parent"
@@ -155,7 +148,7 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Nouvel exercice"
+                        android:text="@string/titre_nouvel_exercice"
                         android:textSize="14sp"
                         android:textColor="@color/vert_fonce"
                         android:textStyle="bold"
@@ -166,14 +159,12 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginBottom="8dp"
-                        android:hint="Nom de l'exercice">
-
+                        android:hint="@string/hint_nom_exercice">
                         <com.google.android.material.textfield.TextInputEditText
                             android:id="@+id/editNomExercice"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:inputType="text" />
-
                     </com.google.android.material.textfield.TextInputLayout>
 
                     <LinearLayout
@@ -187,14 +178,12 @@
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
                             android:layout_marginEnd="4dp"
-                            android:hint="Séries">
-
+                            android:hint="@string/hint_series">
                             <com.google.android.material.textfield.TextInputEditText
                                 android:id="@+id/editSeries"
                                 android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
                                 android:inputType="number" />
-
                         </com.google.android.material.textfield.TextInputLayout>
 
                         <com.google.android.material.textfield.TextInputLayout
@@ -203,14 +192,12 @@
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
                             android:layout_marginStart="4dp"
-                            android:hint="Répétitions">
-
+                            android:hint="@string/hint_repetitions">
                             <com.google.android.material.textfield.TextInputEditText
                                 android:id="@+id/editRepetitions"
                                 android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
                                 android:inputType="number" />
-
                         </com.google.android.material.textfield.TextInputLayout>
 
                     </LinearLayout>
@@ -221,14 +208,12 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="8dp"
                         android:layout_marginBottom="12dp"
-                        android:hint="Poids (kg) — optionnel">
-
+                        android:hint="@string/hint_poids">
                         <com.google.android.material.textfield.TextInputEditText
                             android:id="@+id/editPoidsExercice"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:inputType="numberDecimal" />
-
                     </com.google.android.material.textfield.TextInputLayout>
 
                     <LinearLayout
@@ -242,7 +227,7 @@
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
                             android:layout_marginEnd="4dp"
-                            android:text="Annuler"
+                            android:text="@string/btn_annuler"
                             app:backgroundTint="@color/texte_secondaire" />
 
                         <com.google.android.material.button.MaterialButton
@@ -252,22 +237,20 @@
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
                             android:layout_marginStart="4dp"
-                            android:text="Ajouter" />
+                            android:text="@string/btn_valider" />
 
                     </LinearLayout>
 
                 </LinearLayout>
-
             </com.google.android.material.card.MaterialCardView>
 
-            <!-- Bouton pour afficher le formulaire -->
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnAfficherFormulaireExercice"
                 style="@style/BoutonPrincipal"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="12dp"
-                android:text="+ Ajouter un exercice" />
+                android:text="@string/btn_ajouter_exercice" />
 
         </LinearLayout>
 
