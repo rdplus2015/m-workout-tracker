@@ -18,6 +18,22 @@
 
 
     <!-- Écran 2 — Détails Séances -->
-
+    <string name="titre_detail_seance">Détail de la séance</string>
+    <string name="hint_nom_seance">Nom de la séance</string>
+    <string name="hint_date_seance">Date (YYYY-MM-DD)</string>
+    <string name="hint_duree_seance">Durée (minutes)</string>
+    <string name="btn_sauvegarder_seance">Sauvegarder la séance</string>
+    <string name="titre_exercices">Exercices</string>
+    <string name="btn_ajouter_exercice">+ Ajouter un exercice</string>
+    <string name="titre_nouvel_exercice">Nouvel exercice</string>
+    <string name="hint_nom_exercice">Nom de l\'exercice</string>
+    <string name="hint_series">Séries</string>
+    <string name="hint_repetitions">Répétitions</string>
+    <string name="hint_poids">Poids (kg) — optionnel</string>
+    <string name="btn_valider">Ajouter</string>
+    <!-- Messages d'erreur — DetailSeanceActivity -->
+    <string name="erreur_nom_vide">Le nom de la séance ne peut pas être vide.</string>
+    <string name="erreur_duree_invalide">La durée doit être un nombre positif.</string>
+    <string name="erreur_nom_exercice_vide">Le nom de l\'exercice ne peut pas être vide.</string>
 </resources>
 

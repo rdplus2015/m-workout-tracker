@@ -112,9 +112,9 @@ class DetailSeanceActivity : AppCompatActivity(), DetailSeanceContract.View {
 
     override fun afficherErreur(message: DetailSeanceContract.MessageErreur) {
         val texte = when (message) {
-            DetailSeanceContract.MessageErreur.NomVide -> "Le nom de la séance ne peut pas être vide."
-            DetailSeanceContract.MessageErreur.DureeInvalide -> "La durée doit être un nombre positif."
-            DetailSeanceContract.MessageErreur.NomExerciceVide -> "Le nom de l'exercice ne peut pas être vide."
+            DetailSeanceContract.MessageErreur.NomVide -> getString(R.string.erreur_nom_vide)
+            DetailSeanceContract.MessageErreur.DureeInvalide -> getString(R.string.erreur_duree_invalide)
+            DetailSeanceContract.MessageErreur.NomExerciceVide -> getString(R.string.erreur_nom_exercice_vide)
         }
         Toast.makeText(this, texte, Toast.LENGTH_SHORT).show()
     }
