@@ -29,6 +29,16 @@
             android:exported="false"
             android:windowSoftInputMode="adjustResize"
             android:parentActivityName=".view.SeanceActivity"/>
+
+        <activity
+            android:name=".view.ProfilActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
+
+        <activity
+            android:name=".view.StatsActivity"
+            android:exported="false" />
     </application>
 
 </manifest>
