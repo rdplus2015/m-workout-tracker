@@ -20,15 +20,20 @@ import com.crosemont.workouttracker.presenter.SeancePresenter
 import android.widget.Toast
 import com.crosemont.workouttracker.R
 
+import android.view.Menu
+import android.view.MenuItem
+
 class SeanceActivity : AppCompatActivity(), SeanceContract.View {
     private lateinit var binding: ActivitySeanceBinding
     private lateinit var presenter: SeancePresenter
     private lateinit var adapter: SeanceAdapter
 
     override fun onCreate(savedInstanceState: Bundle?) {
+
         super.onCreate(savedInstanceState)
         binding = ActivitySeanceBinding.inflate(layoutInflater)
         setContentView(binding.root)
+        setSupportActionBar(binding.toolbar)
 
         val repository = WorkoutRepository(this)
         presenter = SeancePresenter(this, repository)
@@ -98,5 +103,24 @@ class SeanceActivity : AppCompatActivity(), SeanceContract.View {
         val intent = Intent(this, DetailSeanceActivity::class.java)
         intent.putExtra(getString(R.string.extra_seance_id), seanceId)
         startActivity(intent)
+    }
+
+    override fun onCreateOptionsMenu(menu: Menu): Boolean {
+        menuInflater.inflate(R.menu.menu_seance, menu)
+        return true
+    }
+
+    override fun onOptionsItemSelected(item: MenuItem): Boolean {
+        return when (item.itemId) {
+            R.id.menu_profil -> {
+                startActivity(Intent(this, ProfilActivity::class.java))
+                true
+            }
+            R.id.menu_stats -> {
+                startActivity(Intent(this, StatsActivity::class.java))
+                true
+            }
+            else -> super.onOptionsItemSelected(item)
+        }
     }
 }

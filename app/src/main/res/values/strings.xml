@@ -59,5 +59,9 @@
     <!-- Messages d'erreur — StatsActivity -->
     <string name="erreur_stats_chargement">Erreur lors du chargement des statistiques.</string>
     <string name="erreur_stats_aucun_resultat">Aucune statistique disponible. Ajoutez des exercices avec des poids.</string>
+
+    <!-- Menu -->
+    <string name="menu_profil">Profil</string>
+    <string name="menu_stats">Statistiques</string>
 </resources>
 

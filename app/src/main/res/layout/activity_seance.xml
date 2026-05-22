@@ -23,8 +23,9 @@
             android:layout_height="?attr/actionBarSize"
             android:paddingTop="8dp"
             android:background="@color/vert_fonce"
-            app:title="Mes séances"
-            app:titleTextColor="@color/texte_blanc" />
+            app:title="@string/titre_seances"
+            app:titleTextColor="@color/texte_blanc"
+            app:popupTheme="@style/ThemeOverlay.MaterialComponents.Light" />
 
     </com.google.android.material.appbar.AppBarLayout>
 
