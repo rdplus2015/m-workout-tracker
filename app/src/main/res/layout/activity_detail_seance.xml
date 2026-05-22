@@ -21,7 +21,7 @@
             android:background="@color/vert_fonce"
             app:title="@string/titre_detail_seance"
             app:titleTextColor="@color/texte_blanc"
-            app:navigationIcon="@android:drawable/ic_media_previous"
+            app:navigationIcon="@drawable/ic_arrow_back"
             app:navigationIconTint="@color/texte_blanc"
             app:popupTheme="@style/ThemeOverlay.MaterialComponents.Light" />
 
@@ -40,7 +40,7 @@
             android:orientation="vertical"
             android:padding="16dp">
 
-            <!-- Carte infos de la séance -->
+            <!-- Carte infos séance -->
             <com.google.android.material.card.MaterialCardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -56,120 +56,67 @@
                     android:orientation="vertical"
                     android:padding="16dp">
 
-                    <!-- Label section avec accent vert -->
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="@string/label_infos_seance"
-                        android:textSize="11sp"
+                        android:textSize="12sp"
                         android:textColor="@color/vert_clair"
                         android:textStyle="bold"
-                        android:letterSpacing="0.1"
-                        android:layout_marginBottom="12dp" />
+                        android:letterSpacing="0.08"
+                        android:layout_marginBottom="14dp" />
 
-                    <!-- Mini-cartes 3 colonnes -->
+                    <!-- Champ Nom -->
+                    <com.google.android.material.textfield.TextInputLayout
+                        style="@style/ChampSaisie"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="10dp"
+                        android:hint="@string/hint_nom_seance">
+                        <com.google.android.material.textfield.TextInputEditText
+                            android:id="@+id/editNomSeance"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:textSize="15sp"
+                            android:inputType="text" />
+                    </com.google.android.material.textfield.TextInputLayout>
+
+                    <!-- Date + Durée côte à côte -->
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:orientation="horizontal"
-                        android:layout_marginBottom="12dp">
+                        android:layout_marginBottom="14dp">
 
-                        <com.google.android.material.card.MaterialCardView
+                        <com.google.android.material.textfield.TextInputLayout
+                            style="@style/ChampSaisie"
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
-                            android:layout_marginEnd="4dp"
-                            app:cardCornerRadius="8dp"
-                            app:cardBackgroundColor="@color/fond_app"
-                            app:cardElevation="0dp">
-                            <LinearLayout
+                            android:layout_marginEnd="6dp"
+                            android:hint="@string/hint_date_seance">
+                            <com.google.android.material.textfield.TextInputEditText
+                                android:id="@+id/editDateSeance"
                                 android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
-                                android:orientation="vertical"
-                                android:padding="10dp">
-                                <TextView
-                                    android:layout_width="wrap_content"
-                                    android:layout_height="wrap_content"
-                                    android:text="@string/hint_nom_seance"
-                                    android:textSize="10sp"
-                                    android:textColor="@color/texte_secondaire" />
-                                <com.google.android.material.textfield.TextInputEditText
-                                    android:id="@+id/editNomSeance"
-                                    android:layout_width="match_parent"
-                                    android:layout_height="wrap_content"
-                                    android:textSize="13sp"
-                                    android:textColor="@color/texte_principal"
-                                    android:background="@null"
-                                    android:inputType="text"
-                                    android:padding="0dp"
-                                    android:layout_marginTop="2dp" />
-                            </LinearLayout>
-                        </com.google.android.material.card.MaterialCardView>
+                                android:textSize="14sp"
+                                android:inputType="date" />
+                        </com.google.android.material.textfield.TextInputLayout>
 
-                        <com.google.android.material.card.MaterialCardView
+                        <com.google.android.material.textfield.TextInputLayout
+                            style="@style/ChampSaisie"
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
-                            android:layout_marginStart="4dp"
-                            android:layout_marginEnd="4dp"
-                            app:cardCornerRadius="8dp"
-                            app:cardBackgroundColor="@color/fond_app"
-                            app:cardElevation="0dp">
-                            <LinearLayout
+                            android:layout_marginStart="6dp"
+                            android:hint="@string/hint_duree_seance">
+                            <com.google.android.material.textfield.TextInputEditText
+                                android:id="@+id/editDureeSeance"
                                 android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
-                                android:orientation="vertical"
-                                android:padding="10dp">
-                                <TextView
-                                    android:layout_width="wrap_content"
-                                    android:layout_height="wrap_content"
-                                    android:text="@string/hint_date_seance"
-                                    android:textSize="10sp"
-                                    android:textColor="@color/texte_secondaire" />
-                                <com.google.android.material.textfield.TextInputEditText
-                                    android:id="@+id/editDateSeance"
-                                    android:layout_width="match_parent"
-                                    android:layout_height="wrap_content"
-                                    android:textSize="13sp"
-                                    android:textColor="@color/texte_principal"
-                                    android:background="@null"
-                                    android:inputType="date"
-                                    android:padding="0dp"
-                                    android:layout_marginTop="2dp" />
-                            </LinearLayout>
-                        </com.google.android.material.card.MaterialCardView>
-
-                        <com.google.android.material.card.MaterialCardView
-                            android:layout_width="0dp"
-                            android:layout_height="wrap_content"
-                            android:layout_weight="1"
-                            android:layout_marginStart="4dp"
-                            app:cardCornerRadius="8dp"
-                            app:cardBackgroundColor="@color/fond_app"
-                            app:cardElevation="0dp">
-                            <LinearLayout
-                                android:layout_width="match_parent"
-                                android:layout_height="wrap_content"
-                                android:orientation="vertical"
-                                android:padding="10dp">
-                                <TextView
-                                    android:layout_width="wrap_content"
-                                    android:layout_height="wrap_content"
-                                    android:text="@string/hint_duree_seance"
-                                    android:textSize="10sp"
-                                    android:textColor="@color/texte_secondaire" />
-                                <com.google.android.material.textfield.TextInputEditText
-                                    android:id="@+id/editDureeSeance"
-                                    android:layout_width="match_parent"
-                                    android:layout_height="wrap_content"
-                                    android:textSize="13sp"
-                                    android:textColor="@color/texte_principal"
-                                    android:background="@null"
-                                    android:inputType="number"
-                                    android:padding="0dp"
-                                    android:layout_marginTop="2dp" />
-                            </LinearLayout>
-                        </com.google.android.material.card.MaterialCardView>
+                                android:textSize="14sp"
+                                android:inputType="number" />
+                        </com.google.android.material.textfield.TextInputLayout>
 
                     </LinearLayout>
 
@@ -177,7 +124,8 @@
                         android:id="@+id/btnSauvegarderSeance"
                         style="@style/BoutonPrincipal"
                         android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
+                        android:layout_height="48dp"
+                        android:textSize="14sp"
                         android:text="@string/btn_sauvegarder_seance" />
 
                 </LinearLayout>
@@ -188,10 +136,10 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="@string/titre_exercices"
-                android:textSize="11sp"
+                android:textSize="12sp"
                 android:textStyle="bold"
                 android:textColor="@color/vert_clair"
-                android:letterSpacing="0.1"
+                android:letterSpacing="0.08"
                 android:layout_marginBottom="8dp" />
 
             <androidx.recyclerview.widget.RecyclerView
@@ -223,10 +171,10 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="@string/titre_nouvel_exercice"
-                        android:textSize="11sp"
+                        android:textSize="12sp"
                         android:textColor="@color/vert_clair"
                         android:textStyle="bold"
-                        android:letterSpacing="0.1"
+                        android:letterSpacing="0.08"
                         android:layout_marginBottom="12dp" />
 
                     <com.google.android.material.textfield.TextInputLayout
@@ -239,6 +187,7 @@
                             android:id="@+id/editNomExercice"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
+                            android:textSize="15sp"
                             android:inputType="text" />
                     </com.google.android.material.textfield.TextInputLayout>
 
@@ -299,9 +248,10 @@
                         <com.google.android.material.button.MaterialButton
                             android:id="@+id/btnAnnulerExercice"
                             android:layout_width="0dp"
-                            android:layout_height="wrap_content"
+                            android:layout_height="48dp"
                             android:layout_weight="1"
                             android:layout_marginEnd="4dp"
+                            android:textSize="14sp"
                             android:text="@string/btn_annuler"
                             app:backgroundTint="@color/texte_secondaire" />
 
@@ -309,9 +259,10 @@
                             android:id="@+id/btnValiderExercice"
                             style="@style/BoutonPrincipal"
                             android:layout_width="0dp"
-                            android:layout_height="wrap_content"
+                            android:layout_height="48dp"
                             android:layout_weight="1"
                             android:layout_marginStart="4dp"
+                            android:textSize="14sp"
                             android:text="@string/btn_valider" />
 
                     </LinearLayout>
@@ -319,13 +270,13 @@
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
-            <!-- Bouton ajouter exercice -->
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnAfficherFormulaireExercice"
                 style="@style/BoutonPrincipal"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
+                android:layout_height="48dp"
                 android:layout_marginTop="12dp"
+                android:textSize="14sp"
                 android:text="@string/btn_ajouter_exercice" />
 
         </LinearLayout>

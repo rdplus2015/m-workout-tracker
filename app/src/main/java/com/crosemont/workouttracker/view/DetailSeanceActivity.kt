@@ -27,6 +27,8 @@ class DetailSeanceActivity : AppCompatActivity(), DetailSeanceContract.View {
         super.onCreate(savedInstanceState)
         binding = ActivityDetailSeanceBinding.inflate(layoutInflater)
         setContentView(binding.root)
+        setSupportActionBar(binding.toolbar)
+        binding.toolbar.setNavigationOnClickListener { finish() }
 
         // Récupération de l'extra passé par Intent
         seanceId = intent.getLongExtra("SEANCE_ID", -1L)
