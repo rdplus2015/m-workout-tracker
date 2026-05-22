@@ -23,7 +23,6 @@
             app:titleTextColor="@color/texte_blanc"
             app:popupTheme="@style/ThemeOverlay.MaterialComponents.Light" />
 
-        <!-- Barre de recherche arrondie -->
         <com.google.android.material.textfield.TextInputLayout
             style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox.Dense"
             android:layout_width="match_parent"
@@ -55,7 +54,6 @@
 
     </com.google.android.material.appbar.AppBarLayout>
 
-    <!-- Liste des séances -->
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/recyclerSeances"
         android:layout_width="match_parent"
@@ -65,7 +63,6 @@
         android:clipToPadding="false"
         app:layout_behavior="@string/appbar_scrolling_view_behavior" />
 
-    <!-- Bouton Ajouter -->
     <com.google.android.material.floatingactionbutton.FloatingActionButton
         android:id="@+id/fabAjouter"
         android:layout_width="wrap_content"

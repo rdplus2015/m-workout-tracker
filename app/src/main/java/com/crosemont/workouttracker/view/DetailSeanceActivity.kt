@@ -1,6 +1,7 @@
 // Certaines parties de ce fichier ont été développées avec l'aide de l'IA (Claude, Anthropic)
 package com.crosemont.workouttracker.view
 
+import android.app.DatePickerDialog
 import android.os.Bundle
 import android.view.View
 import android.widget.Toast
@@ -13,6 +14,7 @@ import com.crosemont.workouttracker.model.Seance
 import com.crosemont.workouttracker.model.database.WorkoutRepository
 import com.crosemont.workouttracker.presenter.DetailSeancePresenter
 import com.crosemont.workouttracker.R
+import java.util.Calendar
 
 // Écran 2- Détail d'une séance
 class DetailSeanceActivity : AppCompatActivity(), DetailSeanceContract.View {
@@ -39,7 +41,6 @@ class DetailSeanceActivity : AppCompatActivity(), DetailSeanceContract.View {
         // RecyclerView + Adapter + LayoutManager
         adapter = ExerciceAdapter(emptyList()) { exercice ->
             presenter.supprimerExercice(exercice.id)
-            // Rappelle afficherExercices() après suppression par le présentateur
         }
         binding.recyclerExercices.layoutManager = LinearLayoutManager(this)
         binding.recyclerExercices.adapter = adapter
@@ -47,6 +48,22 @@ class DetailSeanceActivity : AppCompatActivity(), DetailSeanceContract.View {
         // Mode édition : charger la séance existante
         if (seanceId != -1L) {
             presenter.chargerSeance(seanceId)
+        }
+
+        // DatePickerDialog pour la date
+        binding.editDateSeance.setOnClickListener {
+            val cal = Calendar.getInstance()
+            DatePickerDialog(
+                this,
+                { _, annee, mois, jour ->
+                    binding.editDateSeance.setText(
+                        String.format("%04d-%02d-%02d", annee, mois + 1, jour)
+                    )
+                },
+                cal.get(Calendar.YEAR),
+                cal.get(Calendar.MONTH),
+                cal.get(Calendar.DAY_OF_MONTH)
+            ).show()
         }
 
         // Bouton Sauvegarder - délègue au Présentateur
@@ -79,9 +96,7 @@ class DetailSeanceActivity : AppCompatActivity(), DetailSeanceContract.View {
             val series = binding.editSeries.text.toString().toIntOrNull() ?: 0
             val reps = binding.editRepetitions.text.toString().toIntOrNull() ?: 0
             val poids = binding.editPoidsExercice.text.toString().toDoubleOrNull()
-
             presenter.ajouterExercice(nom, series, reps, poids)
-
             binding.carteFormulaireExercice.visibility = View.GONE
             binding.btnAfficherFormulaireExercice.visibility = View.VISIBLE
             viderFormulaireExercice()
@@ -114,7 +129,6 @@ class DetailSeanceActivity : AppCompatActivity(), DetailSeanceContract.View {
     override fun afficherExercices(liste: List<DetailSeance>) {
         adapter.mettreAJour(liste)
     }
-
 
     override fun afficherErreur(message: DetailSeanceContract.MessageErreur) {
         val texte = when (message) {

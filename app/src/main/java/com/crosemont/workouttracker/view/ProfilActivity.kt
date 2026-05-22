@@ -10,6 +10,7 @@ import com.crosemont.workouttracker.model.Profil
 import com.crosemont.workouttracker.model.database.WorkoutRepository
 import com.crosemont.workouttracker.presenter.ProfilPresenter
 import com.crosemont.workouttracker.R
+import androidx.appcompat.app.AppCompatDelegate
 
 // Écran 3a - Profil utilisateur
 class ProfilActivity : AppCompatActivity(), ProfilContract.View {
@@ -44,6 +45,19 @@ class ProfilActivity : AppCompatActivity(), ProfilContract.View {
             }
 
             presenter.sauvegarderProfil(nom, poids, age, sexe)
+        }
+
+        // Switch dark mode
+        val estSombre = AppCompatDelegate.getDefaultNightMode() ==
+                AppCompatDelegate.MODE_NIGHT_YES
+        binding.switchDarkMode.isChecked = estSombre
+
+        binding.switchDarkMode.setOnCheckedChangeListener { _, isChecked ->
+            if (isChecked) {
+                AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_YES)
+            } else {
+                AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_NO)
+            }
         }
     }
 

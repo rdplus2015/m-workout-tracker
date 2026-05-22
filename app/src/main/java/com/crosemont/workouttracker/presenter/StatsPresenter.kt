@@ -60,4 +60,9 @@ class StatsPresenter(
 
         vue.afficherStats(resultats)
     }
+    override fun chargerTotaux() {
+        val totalSeances = repository.compterSeances()
+        val totalExercices = repository.getMeilleursPoidsParExercice().size
+        vue.afficherTotaux(totalSeances, totalExercices)
+    }
 }
