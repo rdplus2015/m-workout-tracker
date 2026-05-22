@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Ce fichier a été généré avec l'aide de l'IA (Claude, Anthropic) -->
-
 <androidx.coordinatorlayout.widget.CoordinatorLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
@@ -13,77 +12,63 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:fitsSystemWindows="true"
-        android:theme="@style/ThemeOverlay.MaterialComponents.Dark.ActionBar"
-        app:elevation="4dp">
+        android:background="@color/vert_fonce">
 
-        <!-- Toolbar avec titre seulement -->
         <com.google.android.material.appbar.MaterialToolbar
             android:id="@+id/toolbar"
             android:layout_width="match_parent"
             android:layout_height="?attr/actionBarSize"
-            android:paddingTop="8dp"
             android:background="@color/vert_fonce"
             app:title="@string/titre_seances"
             app:titleTextColor="@color/texte_blanc"
             app:popupTheme="@style/ThemeOverlay.MaterialComponents.Light" />
 
-    </com.google.android.material.appbar.AppBarLayout>
-
-    <!-- Contenu principal avec recherche + liste -->
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:orientation="vertical"
-        android:background="@color/fond_app"
-        app:layout_behavior="@string/appbar_scrolling_view_behavior">
-
-        <!-- Barre de recherche blanche détachée -->
+        <!-- Barre de recherche détachée sous la toolbar -->
         <com.google.android.material.textfield.TextInputLayout
-            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+            style="@style/ChampSaisie"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginStart="16dp"
-            android:layout_marginEnd="16dp"
-            android:layout_marginTop="12dp"
+            android:layout_marginStart="12dp"
+            android:layout_marginEnd="12dp"
+            android:layout_marginTop="8dp"
             android:layout_marginBottom="8dp"
-            app:boxBackgroundColor="@color/texte_blanc"
-            app:boxStrokeColor="@color/vert_fonce"
-            app:hintTextColor="@color/vert_fonce">
+            app:startIconDrawable="@android:drawable/ic_menu_search"
+            app:startIconTint="@color/vert_clair"
+            app:boxBackgroundColor="@color/fond_carte">
 
             <com.google.android.material.textfield.TextInputEditText
                 android:id="@+id/editRecherche"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:hint="Rechercher une séance..."
+                android:hint="@string/hint_recherche"
                 android:inputType="text"
-                android:textColor="@color/vert_fonce"
-                android:textColorHint="@color/vert_fonce" />
+                android:textColor="@color/texte_principal"
+                android:textColorHint="@color/texte_secondaire" />
 
         </com.google.android.material.textfield.TextInputLayout>
 
-        <!-- Liste des séances -->
-        <androidx.recyclerview.widget.RecyclerView
-            android:id="@+id/recyclerSeances"
-            android:layout_width="match_parent"
-            android:layout_height="0dp"
-            android:layout_weight="1"
-            android:paddingStart="8dp"
-            android:paddingEnd="8dp"
-            android:paddingBottom="80dp"
-            android:clipToPadding="false" />
+    </com.google.android.material.appbar.AppBarLayout>
 
-    </LinearLayout>
+    <!-- Liste des séances -->
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/recyclerSeances"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:padding="8dp"
+        android:paddingBottom="80dp"
+        android:clipToPadding="false"
+        app:layout_behavior="@string/appbar_scrolling_view_behavior" />
 
-    <!-- Bouton Ajouter — toujours visible -->
+    <!-- Bouton Ajouter -->
     <com.google.android.material.floatingactionbutton.FloatingActionButton
         android:id="@+id/fabAjouter"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_gravity="bottom|end"
         android:layout_margin="16dp"
-        android:contentDescription="Ajouter une séance"
+        android:contentDescription="@string/desc_fab_ajouter"
         android:src="@android:drawable/ic_input_add"
-        app:backgroundTint="@color/vert_fonce"
-        app:tint="@color/texte_blanc" />
+        app:backgroundTint="@color/vert_clair"
+        app:tint="@color/texte_principal" />
 
 </androidx.coordinatorlayout.widget.CoordinatorLayout>
