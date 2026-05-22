@@ -14,7 +14,10 @@ class StatsAdapter(
 ) : RecyclerView.Adapter<StatsAdapter.StatsViewHolder>() {
 
     inner class StatsViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
-        val txtStat: TextView = itemView.findViewById(R.id.txtStat)
+        val txtNomStat: TextView = itemView.findViewById(R.id.txtNomStat)
+        val txtMeilleurPoidsVal: TextView = itemView.findViewById(R.id.txtMeilleurPoidsVal)
+        val txt1RMVal: TextView = itemView.findViewById(R.id.txt1RMVal)
+        val txtCalVal: TextView = itemView.findViewById(R.id.txtCalVal)
     }
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): StatsViewHolder {
@@ -25,14 +28,12 @@ class StatsAdapter(
 
     override fun onBindViewHolder(holder: StatsViewHolder, position: Int) {
         val stat = stats[position]
-        holder.txtStat.text = buildString {
-            append(stat.nomExercice)
-            append("\nMeilleur poids : ${String.format("%.1f", stat.meilleurPoids)} kg")
-            append("  |  1RM : ${String.format("%.1f", stat.unRM)} kg")
-            if (stat.caloriesBrulees > 0) {
-                append("\nCalories : ${String.format("%.1f", stat.caloriesBrulees)} kcal")
-            }
-        }
+        holder.txtNomStat.text = stat.nomExercice
+        holder.txtMeilleurPoidsVal.text = "${String.format("%.1f", stat.meilleurPoids)} kg"
+        holder.txt1RMVal.text = "${String.format("%.1f", stat.unRM)} kg"
+        holder.txtCalVal.text = if (stat.caloriesBrulees > 0)
+            "${String.format("%.1f", stat.caloriesBrulees)} kcal"
+        else "—"
     }
 
     override fun getItemCount(): Int = stats.size
