@@ -32,13 +32,13 @@
             android:layout_marginEnd="12dp"
             android:layout_marginTop="8dp"
             android:layout_marginBottom="8dp"
-            app:boxCornerRadiusTopStart="20dp"
-            app:boxCornerRadiusTopEnd="20dp"
-            app:boxCornerRadiusBottomStart="20dp"
-            app:boxCornerRadiusBottomEnd="20dp"
+            app:boxCornerRadiusTopStart="24dp"
+            app:boxCornerRadiusTopEnd="24dp"
+            app:boxCornerRadiusBottomStart="24dp"
+            app:boxCornerRadiusBottomEnd="24dp"
             app:boxBackgroundColor="@color/fond_carte"
             app:boxStrokeColor="@color/vert_clair"
-            app:hintTextColor="@color/texte_secondaire"
+            app:hintEnabled="false"
             app:startIconDrawable="@android:drawable/ic_menu_search"
             app:startIconTint="@color/texte_secondaire">
 
@@ -47,9 +47,9 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:hint="@string/hint_recherche"
+                android:textColorHint="@color/texte_secondaire"
                 android:inputType="text"
-                android:textColor="@color/texte_principal"
-                android:textColorHint="@color/texte_secondaire" />
+                android:textColor="@color/texte_principal" />
 
         </com.google.android.material.textfield.TextInputLayout>
 
