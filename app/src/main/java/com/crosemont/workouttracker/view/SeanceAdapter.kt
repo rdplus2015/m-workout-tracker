@@ -17,6 +17,7 @@ class SeanceAdapter(
         val txtNom: TextView = itemView.findViewById(R.id.txtNomSeance)
         val txtDate: TextView = itemView.findViewById(R.id.txtDateSeance)
         val txtDuree: TextView = itemView.findViewById(R.id.txtDureeSeance)
+        val txtBadgeDuree: TextView = itemView.findViewById(R.id.txtBadgeDuree)
     }
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): SeanceViewHolder {
@@ -31,6 +32,7 @@ class SeanceAdapter(
         holder.txtDate.text = seance.date
         holder.txtDuree.text = holder.itemView.context
             .getString(R.string.format_duree, seance.duree_min)
+        holder.txtBadgeDuree.text = "${seance.duree_min} min"
         holder.itemView.setOnClickListener { onItemClick(seance) }
     }
 

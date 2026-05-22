@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Ce fichier a été généré avec l'aide de l'IA (Claude, Anthropic) -->
+<resources>
+    <!-- Couleurs principales dark -->
+    <color name="vert_fonce">#1A1A1A</color>
+    <color name="vert_moyen">#252525</color>
+    <color name="vert_clair">#00C853</color>
+    <color name="vert_accent">#003314</color>
+
+    <!-- Texte -->
+    <color name="texte_principal">#FFFFFF</color>
+    <color name="texte_secondaire">#555555</color>
+    <color name="texte_blanc">#FFFFFF</color>
+
+    <!-- Fond -->
+    <color name="fond_app">#0A0A0A</color>
+    <color name="fond_carte">#1E1E1E</color>
+
+    <!-- Erreur -->
+    <color name="erreur">#FF5252</color>
+
+    <!-- Accent badge -->
+    <color name="badge_fond">#003314</color>
+    <color name="badge_texte">#00C853</color>
+</resources>
