@@ -23,18 +23,24 @@
             app:titleTextColor="@color/texte_blanc"
             app:popupTheme="@style/ThemeOverlay.MaterialComponents.Light" />
 
-        <!-- Barre de recherche détachée sous la toolbar -->
+        <!-- Barre de recherche arrondie -->
         <com.google.android.material.textfield.TextInputLayout
-            style="@style/ChampSaisie"
+            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox.Dense"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginStart="12dp"
             android:layout_marginEnd="12dp"
             android:layout_marginTop="8dp"
             android:layout_marginBottom="8dp"
+            app:boxCornerRadiusTopStart="20dp"
+            app:boxCornerRadiusTopEnd="20dp"
+            app:boxCornerRadiusBottomStart="20dp"
+            app:boxCornerRadiusBottomEnd="20dp"
+            app:boxBackgroundColor="@color/fond_carte"
+            app:boxStrokeColor="@color/vert_clair"
+            app:hintTextColor="@color/texte_secondaire"
             app:startIconDrawable="@android:drawable/ic_menu_search"
-            app:startIconTint="@color/vert_clair"
-            app:boxBackgroundColor="@color/fond_carte">
+            app:startIconTint="@color/texte_secondaire">
 
             <com.google.android.material.textfield.TextInputEditText
                 android:id="@+id/editRecherche"
