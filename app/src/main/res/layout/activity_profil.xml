@@ -1,23 +1,29 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Ce fichier a été généré avec l'aide de l'IA (Claude, Anthropic) -->
 <androidx.coordinatorlayout.widget.CoordinatorLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    android:fitsSystemWindows="true"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:fitsSystemWindows="true"
     android:background="@color/fond_app">
 
     <com.google.android.material.appbar.AppBarLayout
         android:layout_width="match_parent"
-        android:layout_height="wrap_content">
+        android:layout_height="wrap_content"
+        android:fitsSystemWindows="true"
+        android:background="@color/vert_fonce">
 
         <com.google.android.material.appbar.MaterialToolbar
             android:id="@+id/toolbar"
             android:layout_width="match_parent"
             android:layout_height="?attr/actionBarSize"
             android:background="@color/vert_fonce"
-            app:title="Mon profil"
-            app:titleTextColor="@color/texte_blanc" />
+            app:title="@string/titre_profil"
+            app:titleTextColor="@color/texte_blanc"
+            app:navigationIcon="@drawable/ic_arrow_back"
+            app:navigationIconTint="@color/texte_blanc"
+            app:popupTheme="@style/ThemeOverlay.MaterialComponents.Light" />
 
     </com.google.android.material.appbar.AppBarLayout>
 
@@ -32,12 +38,65 @@
             android:orientation="vertical"
             android:padding="16dp">
 
+            <!-- Avatar + résumé -->
             <com.google.android.material.card.MaterialCardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                app:cardElevation="4dp"
-                app:cardCornerRadius="8dp"
-                app:cardBackgroundColor="@color/fond_carte">
+                android:layout_marginBottom="12dp"
+                app:cardElevation="2dp"
+                app:cardCornerRadius="12dp"
+                app:cardBackgroundColor="@color/vert_fonce"
+                app:strokeWidth="0dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="20dp"
+                    android:gravity="center">
+
+                    <!-- Avatar initiales -->
+                    <TextView
+                        android:id="@+id/txtAvatar"
+                        android:layout_width="60dp"
+                        android:layout_height="60dp"
+                        android:gravity="center"
+                        android:textSize="22sp"
+                        android:textStyle="bold"
+                        android:textColor="@color/vert_clair"
+                        android:background="@drawable/avatar_bg"
+                        android:text="?"
+                        android:layout_marginBottom="10dp" />
+
+                    <TextView
+                        android:id="@+id/txtNomResume"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:textSize="18sp"
+                        android:textStyle="bold"
+                        android:textColor="@color/texte_blanc"
+                        android:text="—" />
+
+                    <TextView
+                        android:id="@+id/txtResumeInfos"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:textSize="12sp"
+                        android:textColor="@color/vert_clair"
+                        android:layout_marginTop="4dp"
+                        android:text="— kg · — ans" />
+
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- Formulaire -->
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:cardElevation="2dp"
+                app:cardCornerRadius="12dp"
+                app:cardBackgroundColor="@color/fond_carte"
+                app:strokeWidth="0dp">
 
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -48,66 +107,79 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Informations personnelles"
-                        android:textSize="14sp"
-                        android:textColor="@color/vert_fonce"
+                        android:text="@string/label_infos_personnelles"
+                        android:textSize="11sp"
+                        android:textColor="@color/vert_clair"
                         android:textStyle="bold"
-                        android:layout_marginBottom="16dp" />
+                        android:layout_marginBottom="14dp" />
 
-                    <!-- Nom -->
+                    <com.google.android.material.switchmaterial.SwitchMaterial
+                        android:id="@+id/switchDarkMode"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="Mode sombre"
+                        android:textColor="@color/texte_principal"
+                        android:layout_marginBottom="14dp"
+                        app:thumbTint="@color/vert_clair"
+                        app:trackTint="@color/vert_accent" />
+
                     <com.google.android.material.textfield.TextInputLayout
                         style="@style/ChampSaisie"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginBottom="12dp"
+                        android:layout_marginBottom="10dp"
                         android:hint="Nom">
-
                         <com.google.android.material.textfield.TextInputEditText
                             android:id="@+id/editNom"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
+                            android:textSize="15sp"
                             android:inputType="textPersonName" />
-
                     </com.google.android.material.textfield.TextInputLayout>
 
-                    <!-- Poids -->
-                    <com.google.android.material.textfield.TextInputLayout
-                        style="@style/ChampSaisie"
+                    <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginBottom="12dp"
-                        android:hint="Poids (kg)">
+                        android:orientation="horizontal"
+                        android:layout_marginBottom="10dp">
 
-                        <com.google.android.material.textfield.TextInputEditText
-                            android:id="@+id/editPoids"
-                            android:layout_width="match_parent"
+                        <com.google.android.material.textfield.TextInputLayout
+                            style="@style/ChampSaisie"
+                            android:layout_width="0dp"
                             android:layout_height="wrap_content"
-                            android:inputType="numberDecimal" />
+                            android:layout_weight="1"
+                            android:layout_marginEnd="6dp"
+                            android:hint="Poids (kg)">
+                            <com.google.android.material.textfield.TextInputEditText
+                                android:id="@+id/editPoids"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:textSize="15sp"
+                                android:inputType="numberDecimal" />
+                        </com.google.android.material.textfield.TextInputLayout>
 
-                    </com.google.android.material.textfield.TextInputLayout>
-
-                    <!-- Âge -->
-                    <com.google.android.material.textfield.TextInputLayout
-                        style="@style/ChampSaisie"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginBottom="12dp"
-                        android:hint="Âge">
-
-                        <com.google.android.material.textfield.TextInputEditText
-                            android:id="@+id/editAge"
-                            android:layout_width="match_parent"
+                        <com.google.android.material.textfield.TextInputLayout
+                            style="@style/ChampSaisie"
+                            android:layout_width="0dp"
                             android:layout_height="wrap_content"
-                            android:inputType="number" />
+                            android:layout_weight="1"
+                            android:layout_marginStart="6dp"
+                            android:hint="Âge">
+                            <com.google.android.material.textfield.TextInputEditText
+                                android:id="@+id/editAge"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:textSize="15sp"
+                                android:inputType="number" />
+                        </com.google.android.material.textfield.TextInputLayout>
 
-                    </com.google.android.material.textfield.TextInputLayout>
+                    </LinearLayout>
 
-                    <!-- Sexe -->
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Sexe"
-                        android:textSize="14sp"
+                        android:text="@string/label_sexe"
+                        android:textSize="11sp"
                         android:textColor="@color/texte_secondaire"
                         android:layout_marginBottom="8dp" />
 
@@ -122,28 +194,30 @@
                             android:id="@+id/radioHomme"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="Homme"
+                            android:text="@string/radio_homme"
                             android:layout_marginEnd="16dp"
-                            android:buttonTint="@color/vert_fonce" />
+                            android:buttonTint="@color/vert_clair" />
 
                         <com.google.android.material.radiobutton.MaterialRadioButton
                             android:id="@+id/radioFemme"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="Femme"
-                            android:buttonTint="@color/vert_fonce" />
+                            android:text="@string/radio_femme"
+                            android:buttonTint="@color/vert_clair" />
 
                     </RadioGroup>
-
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/btnSauvegarderProfil"
                         style="@style/BoutonPrincipal"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="Sauvegarder" />
+                        android:text="Sauvegarder"
+                        android:textAllCaps="false"
+                        android:paddingTop="16dp"
+                        android:paddingBottom="16dp"
+                        android:textSize="14sp" />
 
                 </LinearLayout>
-
             </com.google.android.material.card.MaterialCardView>
 
         </LinearLayout>

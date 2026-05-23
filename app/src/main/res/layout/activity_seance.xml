@@ -23,33 +23,37 @@
             app:titleTextColor="@color/texte_blanc"
             app:popupTheme="@style/ThemeOverlay.MaterialComponents.Light" />
 
-        <!-- Barre de recherche détachée sous la toolbar -->
         <com.google.android.material.textfield.TextInputLayout
-            style="@style/ChampSaisie"
+            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox.Dense"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginStart="12dp"
             android:layout_marginEnd="12dp"
             android:layout_marginTop="8dp"
             android:layout_marginBottom="8dp"
+            app:boxCornerRadiusTopStart="24dp"
+            app:boxCornerRadiusTopEnd="24dp"
+            app:boxCornerRadiusBottomStart="24dp"
+            app:boxCornerRadiusBottomEnd="24dp"
+            app:boxBackgroundColor="@color/fond_carte"
+            app:boxStrokeColor="@color/vert_clair"
+            app:hintEnabled="false"
             app:startIconDrawable="@android:drawable/ic_menu_search"
-            app:startIconTint="@color/vert_clair"
-            app:boxBackgroundColor="@color/fond_carte">
+            app:startIconTint="@color/texte_secondaire">
 
             <com.google.android.material.textfield.TextInputEditText
                 android:id="@+id/editRecherche"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:hint="@string/hint_recherche"
+                android:textColorHint="@color/texte_secondaire"
                 android:inputType="text"
-                android:textColor="@color/texte_principal"
-                android:textColorHint="@color/texte_secondaire" />
+                android:textColor="@color/texte_principal" />
 
         </com.google.android.material.textfield.TextInputLayout>
 
     </com.google.android.material.appbar.AppBarLayout>
 
-    <!-- Liste des séances -->
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/recyclerSeances"
         android:layout_width="match_parent"
@@ -59,7 +63,6 @@
         android:clipToPadding="false"
         app:layout_behavior="@string/appbar_scrolling_view_behavior" />
 
-    <!-- Bouton Ajouter -->
     <com.google.android.material.floatingactionbutton.FloatingActionButton
         android:id="@+id/fabAjouter"
         android:layout_width="wrap_content"

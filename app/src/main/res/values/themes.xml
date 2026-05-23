@@ -24,6 +24,8 @@
     <style name="BoutonPrincipal" parent="Widget.MaterialComponents.Button">
         <item name="backgroundTint">@color/vert_clair</item>
         <item name="android:textColor">@color/texte_principal</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:minHeight">64dp</item>
         <item name="cornerRadius">8dp</item>
     </style>
 

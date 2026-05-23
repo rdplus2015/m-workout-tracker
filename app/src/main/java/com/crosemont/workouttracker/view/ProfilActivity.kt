@@ -10,6 +10,7 @@ import com.crosemont.workouttracker.model.Profil
 import com.crosemont.workouttracker.model.database.WorkoutRepository
 import com.crosemont.workouttracker.presenter.ProfilPresenter
 import com.crosemont.workouttracker.R
+import androidx.appcompat.app.AppCompatDelegate
 
 // Écran 3a - Profil utilisateur
 class ProfilActivity : AppCompatActivity(), ProfilContract.View {
@@ -21,6 +22,9 @@ class ProfilActivity : AppCompatActivity(), ProfilContract.View {
         super.onCreate(savedInstanceState)
         binding = ActivityProfilBinding.inflate(layoutInflater)
         setContentView(binding.root)
+
+        setSupportActionBar(binding.toolbar)
+        binding.toolbar.setNavigationOnClickListener { finish() }
 
         val repository = WorkoutRepository(this)
         presenter = ProfilPresenter(this, repository)
@@ -42,6 +46,19 @@ class ProfilActivity : AppCompatActivity(), ProfilContract.View {
 
             presenter.sauvegarderProfil(nom, poids, age, sexe)
         }
+
+        // Switch dark mode
+        val estSombre = AppCompatDelegate.getDefaultNightMode() ==
+                AppCompatDelegate.MODE_NIGHT_YES
+        binding.switchDarkMode.isChecked = estSombre
+
+        binding.switchDarkMode.setOnCheckedChangeListener { _, isChecked ->
+            if (isChecked) {
+                AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_YES)
+            } else {
+                AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_NO)
+            }
+        }
     }
 
     // Implémentation de ProfilContract.View
@@ -55,6 +72,20 @@ class ProfilActivity : AppCompatActivity(), ProfilContract.View {
             "Homme" -> binding.radioHomme.isChecked = true
             "Femme" -> binding.radioFemme.isChecked = true
         }
+
+        // Avatar — initiales du nom
+        val initiales = profil.nom
+            .split(" ")
+            .filter { it.isNotBlank() }
+            .take(2)
+            .joinToString("") { it.first().uppercase() }
+        binding.txtAvatar.text = if (initiales.isNotBlank()) initiales else "?"
+
+        // Résumé sous l'avatar
+        binding.txtNomResume.text = if (profil.nom.isNotBlank()) profil.nom else "—"
+        val poidsText = if (profil.poids_kg > 0) "${profil.poids_kg} kg" else "— kg"
+        val ageText = if (profil.age > 0) "${profil.age} ans" else "— ans"
+        binding.txtResumeInfos.text = "$poidsText · $ageText"
     }
 
     override fun afficherErreur(message: ProfilContract.MessageErreur) {

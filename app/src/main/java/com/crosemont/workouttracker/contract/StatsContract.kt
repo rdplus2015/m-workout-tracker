@@ -13,10 +13,12 @@ interface StatsContract {
     interface View {
         fun afficherStats(liste: List<StatistiqueExercice>)
         fun afficherErreur(message: MessageErreur)
+        fun afficherTotaux(seances: Int, exercices: Int)
     }
 
     interface Presenter {
         fun chargerStats()
         fun filtrerParExercice(nom: String)
+        fun chargerTotaux()
     }
 }

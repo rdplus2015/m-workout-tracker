@@ -222,4 +222,13 @@ class WorkoutRepository(context: Context) {
         }
         return resultats
     }
+
+    fun compterSeances(): Int {
+        val cursor = helper.readableDatabase.rawQuery(
+            "SELECT COUNT(*) FROM seances", null
+        )
+        return cursor.use {
+            if (it.moveToFirst()) it.getInt(0) else 0
+        }
+    }
 }
