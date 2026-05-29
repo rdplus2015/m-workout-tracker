@@ -1,4 +1,4 @@
-// Important : certaines fonctions ont été développées avec l’aide de l’intelligence artificielle Claude (Anthropic)
+// Important : certaines fonctions ont été développées avec l'aide de l'intelligence artificielle Claude (Anthropic)
 
 package com.crosemont.workouttracker.model.database
 
@@ -156,8 +156,8 @@ class WorkoutRepository(context: Context) {
         val values = ContentValues().apply {
             put("id", 1)
             put("nom", profil.nom)
-            put("poids_kg", profil.poids_kg)
-            put("age", profil.age)
+            put("poids_lbs", profil.poids_lbs)
+            put("date_naissance", profil.dateNaissance)
             put("sexe", profil.sexe)
         }
         helper.writableDatabase.insertWithOnConflict(
@@ -173,44 +173,56 @@ class WorkoutRepository(context: Context) {
             if (it.moveToFirst()) Profil(
                 id = it.getLong(it.getColumnIndexOrThrow("id")),
                 nom = it.getString(it.getColumnIndexOrThrow("nom")),
-                poids_kg = it.getDouble(it.getColumnIndexOrThrow("poids_kg")),
-                age = it.getInt(it.getColumnIndexOrThrow("age")),
+                poids_lbs = it.getDouble(it.getColumnIndexOrThrow("poids_lbs")),
+                dateNaissance = it.getString(it.getColumnIndexOrThrow("date_naissance")),
                 sexe = it.getString(it.getColumnIndexOrThrow("sexe"))
             ) else null
         }
     }
 
-    //STATISTIQUES
+    // STATISTIQUES
 
-    // Retourne le meilleur poids par exercice - SELECT nom, MAX(poids_kg) GROUP BY nom
-    fun getMeilleursPoidsParExercice(): Map<String, Double> {
-        val resultats = mutableMapOf<String, Double>()
+    // Retourne le meilleur poids et les reps associées par exercice
+    // rawQuery obligatoire ici car les fonctions d'agrégat combinées ne sont pas supportées par query()
+    fun getMeilleursPoidsEtRepsParExercice(): Map<String, Pair<Double, Int>> {
+        val resultats = mutableMapOf<String, Pair<Double, Int>>()
         val cursor = helper.readableDatabase.rawQuery(
-            "SELECT nom, MAX(poids_kg) as max_poids FROM exercices GROUP BY nom", null
+            """
+            SELECT nom, poids_kg, repetitions
+            FROM exercices
+            WHERE poids_kg = (
+                SELECT MAX(e2.poids_kg) FROM exercices e2 WHERE e2.nom = exercices.nom
+            )
+            GROUP BY nom
+            """.trimIndent(),
+            null
         )
         cursor.use {
             while (it.moveToNext()) {
                 val nom = it.getString(it.getColumnIndexOrThrow("nom"))
-                val poids = it.getDouble(it.getColumnIndexOrThrow("max_poids"))
-                resultats[nom] = poids
+                val poids = it.getDouble(it.getColumnIndexOrThrow("poids_kg"))
+                val reps = it.getInt(it.getColumnIndexOrThrow("repetitions"))
+                resultats[nom] = Pair(poids, reps)
             }
         }
         return resultats
     }
 
     // Retourne les calories brûlées par exercice via jointure exercices X profil
-    // Formule : MET X poids(kg) X durée(h) -  approximation simple avec MET = 5.0
+    // Formule MET : MET x poids_kg x durée_h
+    // MET musculation = 5.0, durée approximée par series x repetitions x 0.005h (~18 sec par série)
+    // Le poids du profil est converti de lbs en kg pour la formule (1 lbs = 0.453592 kg)
     // rawQuery obligatoire ici car JOIN n'est pas supporté par la méthode query()
     fun getCaloriesParExercice(): Map<String, Double> {
         val resultats = mutableMapOf<String, Double>()
         val cursor = helper.readableDatabase.rawQuery(
             """
-        SELECT e.nom, 
-               (MAX(e.poids_kg) * 0.1 * p.poids_kg / p.age) as calories
-        FROM exercices e
-        JOIN profil p ON p.id = 1
-        GROUP BY e.nom
-        """.trimIndent(),
+            SELECT e.nom,
+                   (5.0 * (p.poids_lbs * 0.453592) * (SUM(e.series * e.repetitions) * 0.005)) as calories
+            FROM exercices e
+            JOIN profil p ON p.id = 1
+            GROUP BY e.nom
+            """.trimIndent(),
             null
         )
         cursor.use {

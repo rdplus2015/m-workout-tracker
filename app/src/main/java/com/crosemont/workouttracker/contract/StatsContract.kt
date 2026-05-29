@@ -14,6 +14,7 @@ interface StatsContract {
         fun afficherStats(liste: List<StatistiqueExercice>)
         fun afficherErreur(message: MessageErreur)
         fun afficherTotaux(seances: Int, exercices: Int)
+        fun afficherFiltre(filtre: String)
     }
 
     interface Presenter {

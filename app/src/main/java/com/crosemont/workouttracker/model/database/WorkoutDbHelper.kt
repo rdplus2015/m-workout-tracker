@@ -10,7 +10,8 @@ class WorkoutDbHelper(context: Context) : SQLiteOpenHelper(
 ) {
     companion object {
         const val DATABASE_NAME = "workout.db"
-        const val DATABASE_VERSION = 1
+        // Version 2 : age -> date_naissance, poids_kg -> poids_lbs
+        const val DATABASE_VERSION = 2
     }
 
     // Appelée UNE SEULE FOIS au premier lancement
@@ -19,8 +20,8 @@ class WorkoutDbHelper(context: Context) : SQLiteOpenHelper(
             CREATE TABLE profil (
                 id INTEGER PRIMARY KEY AUTOINCREMENT,
                 nom TEXT NOT NULL,
-                poids_kg REAL NOT NULL,
-                age INTEGER NOT NULL,
+                poids_lbs REAL NOT NULL,
+                date_naissance TEXT NOT NULL,
                 sexe TEXT NOT NULL
             )
         """.trimIndent())
@@ -47,11 +48,15 @@ class WorkoutDbHelper(context: Context) : SQLiteOpenHelper(
 
     // Appelée quand DATABASE_VERSION augmente
     override fun onUpgrade(db: SQLiteDatabase, oldVersion: Int, newVersion: Int) {
-        db.execSQL("DROP TABLE IF EXISTS exercices")
-        db.execSQL("DROP TABLE IF EXISTS seances")
-        db.execSQL("DROP TABLE IF EXISTS profil")
-        onCreate(db)
+        if (oldVersion < 2) {
+            // Migration : age -> date_naissance, poids_kg -> poids_lbs dans la table profil
+            db.execSQL("ALTER TABLE profil ADD COLUMN date_naissance TEXT NOT NULL DEFAULT ''")
+            db.execSQL("ALTER TABLE profil ADD COLUMN poids_lbs REAL NOT NULL DEFAULT 0.0")
+            db.execSQL("ALTER TABLE profil DROP COLUMN age")
+            db.execSQL("ALTER TABLE profil DROP COLUMN poids_kg")
+        }
     }
+
     // Nécessaire pour que ON DELETE CASCADE fonctionne sur Android
     override fun onOpen(db: SQLiteDatabase) {
         super.onOpen(db)

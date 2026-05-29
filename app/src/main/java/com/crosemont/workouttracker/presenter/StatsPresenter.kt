@@ -18,27 +18,34 @@ class StatsPresenter(
     private var statsEnMemoire: List<StatistiqueExercice> = emptyList()
 
     override fun chargerStats() {
-        val poidsParExercice = repository.getMeilleursPoidsParExercice()
+        val poidsEtRepsParExercice = repository.getMeilleursPoidsEtRepsParExercice()
 
-        if (poidsParExercice.isEmpty()) {
+        if (poidsEtRepsParExercice.isEmpty()) {
             vue.afficherErreur(StatsContract.MessageErreur.AucunResultat)
             return
         }
 
-        // Conversion Map<nom, poids>  List<StatistiqueExercice>
-        // Formule 1RM de Epley : poids x (1 + reps / 30.0)
-        // Approximation : reps fixé à 10 car non disponible dans la Map
         val caloriesParExercice = repository.getCaloriesParExercice()
 
-        statsEnMemoire = poidsParExercice.map { (nom, poids) ->
+        // Formule 1RM d'Epley : poids x (1 + reps / 30.0) avec les vraies reps de l'exercice
+        statsEnMemoire = poidsEtRepsParExercice.map { (nom, poidsEtReps) ->
+            val (poids, reps) = poidsEtReps
             StatistiqueExercice(
                 nomExercice = nom,
                 meilleurPoids = poids,
-                unRM = poids * (1 + 10 / 30.0),
+                unRM = poids * (1 + reps / 30.0),
                 caloriesBrulees = caloriesParExercice[nom] ?: 0.0
             )
         }
-        vue.afficherStats(statsEnMemoire)
+
+        // Appliquer le filtre sauvegardé au chargement
+        val filtreSauvegarde = settings.triStats
+        if (filtreSauvegarde.isNotBlank()) {
+            vue.afficherFiltre(filtreSauvegarde)
+            filtrerParExercice(filtreSauvegarde)
+        } else {
+            vue.afficherStats(statsEnMemoire)
+        }
     }
 
     override fun filtrerParExercice(nom: String) {
@@ -60,9 +67,10 @@ class StatsPresenter(
 
         vue.afficherStats(resultats)
     }
+
     override fun chargerTotaux() {
         val totalSeances = repository.compterSeances()
-        val totalExercices = repository.getMeilleursPoidsParExercice().size
+        val totalExercices = repository.getMeilleursPoidsEtRepsParExercice().size
         vue.afficherTotaux(totalSeances, totalExercices)
     }
 }

@@ -8,7 +8,7 @@ interface ProfilContract {
     sealed class MessageErreur {
         data object NomVide : MessageErreur()
         data object PoidsInvalide : MessageErreur()
-        data object AgeInvalide : MessageErreur()
+        data object DateNaissanceInvalide : MessageErreur()
     }
 
     interface View {
@@ -18,6 +18,14 @@ interface ProfilContract {
 
     interface Presenter {
         fun chargerProfil()
-        fun sauvegarderProfil(nom: String, poids: Double, age: Int, sexe: String)
+        fun sauvegarderProfil(
+            nom: String,
+            poidsTexte: String,
+            dateNaissanceTexte: String,
+            sexeId: Int,
+            idHomme: Int,
+            idFemme: Int,
+            idAutre: Int
+        )
     }
 }

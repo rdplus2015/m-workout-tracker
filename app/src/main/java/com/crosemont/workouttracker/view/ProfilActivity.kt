@@ -8,9 +8,9 @@ import com.crosemont.workouttracker.contract.ProfilContract
 import com.crosemont.workouttracker.databinding.ActivityProfilBinding
 import com.crosemont.workouttracker.model.Profil
 import com.crosemont.workouttracker.model.database.WorkoutRepository
+import com.crosemont.workouttracker.presenter.ProfilPresenter
 import com.crosemont.workouttracker.R
 import androidx.appcompat.app.AppCompatDelegate
-import com.crosemont.workouttracker.presenter.ProfilPresenter
 
 // Écran 3a - Profil utilisateur
 class ProfilActivity : AppCompatActivity(), ProfilContract.View {
@@ -33,18 +33,15 @@ class ProfilActivity : AppCompatActivity(), ProfilContract.View {
 
         // Bouton Sauvegarder
         binding.btnSauvegarderProfil.setOnClickListener {
-            val nom = binding.editNom.text.toString()
-            val poids = binding.editPoids.text.toString().toDoubleOrNull() ?: 0.0
-            val age = binding.editAge.text.toString().toIntOrNull() ?: 0
-
-            // RadioGroup pour sélection du sexe
-            val sexe = when (binding.radioGroupSexe.checkedRadioButtonId) {
-                binding.radioHomme.id -> "Homme"
-                binding.radioFemme.id -> "Femme"
-                else -> ""
-            }
-
-            presenter.sauvegarderProfil(nom, poids, age, sexe)
+            presenter.sauvegarderProfil(
+                nom = binding.editNom.text.toString(),
+                poidsTexte = binding.editPoids.text.toString(),
+                dateNaissanceTexte = binding.editDateNaissance.text.toString(),
+                sexeId = binding.radioGroupSexe.checkedRadioButtonId,
+                idHomme = binding.radioHomme.id,
+                idFemme = binding.radioFemme.id,
+                idAutre = binding.radioAutre.id
+            )
         }
 
         // Switch dark mode
@@ -65,12 +62,13 @@ class ProfilActivity : AppCompatActivity(), ProfilContract.View {
 
     override fun afficherProfil(profil: Profil) {
         binding.editNom.setText(profil.nom)
-        binding.editPoids.setText(if (profil.poids_kg > 0) profil.poids_kg.toString() else "")
-        binding.editAge.setText(if (profil.age > 0) profil.age.toString() else "")
+        binding.editPoids.setText(if (profil.poids_lbs > 0) profil.poids_lbs.toString() else "")
+        binding.editDateNaissance.setText(profil.dateNaissance)
 
         when (profil.sexe) {
-            "Homme" -> binding.radioHomme.isChecked = true
-            "Femme" -> binding.radioFemme.isChecked = true
+            Profil.SEXE_HOMME -> binding.radioHomme.isChecked = true
+            Profil.SEXE_FEMME -> binding.radioFemme.isChecked = true
+            Profil.SEXE_AUTRE -> binding.radioAutre.isChecked = true
         }
 
         // Avatar — initiales du nom
@@ -83,16 +81,16 @@ class ProfilActivity : AppCompatActivity(), ProfilContract.View {
 
         // Résumé sous l'avatar
         binding.txtNomResume.text = if (profil.nom.isNotBlank()) profil.nom else "—"
-        val poidsText = if (profil.poids_kg > 0) "${profil.poids_kg} kg" else "— kg"
-        val ageText = if (profil.age > 0) "${profil.age} ans" else "— ans"
-        binding.txtResumeInfos.text = "$poidsText · $ageText"
+        val poidsText = if (profil.poids_lbs > 0) "${profil.poids_lbs} lbs" else "— lbs"
+        val dateText = if (profil.dateNaissance.isNotBlank()) profil.dateNaissance else "—"
+        binding.txtResumeInfos.text = "$poidsText · $dateText"
     }
 
     override fun afficherErreur(message: ProfilContract.MessageErreur) {
         val texte = when (message) {
             ProfilContract.MessageErreur.NomVide -> getString(R.string.erreur_profil_nom_vide)
             ProfilContract.MessageErreur.PoidsInvalide -> getString(R.string.erreur_profil_poids_invalide)
-            ProfilContract.MessageErreur.AgeInvalide -> getString(R.string.erreur_profil_age_invalide)
+            ProfilContract.MessageErreur.DateNaissanceInvalide -> getString(R.string.erreur_profil_date_invalide)
         }
         Toast.makeText(this, texte, Toast.LENGTH_SHORT).show()
     }

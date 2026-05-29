@@ -42,16 +42,19 @@
     <string name="titre_profil">Mon profil</string>
     <string name="label_infos_personnelles">Informations personnelles</string>
     <string name="hint_nom">Nom</string>
-    <string name="hint_poids_profil">Poids (kg)</string>
+    <string name="hint_poids_profil">Poids (lbs)</string>
     <string name="hint_age">Âge</string>
     <string name="label_sexe">Sexe</string>
     <string name="radio_homme">Homme</string>
     <string name="radio_femme">Femme</string>
+    <string name="radio_autre">Autre</string>
+    <string name="hint_date_naissance">Date de naissance (AAAA-MM-JJ)</string>
+    <string name="label_mode_sombre">Mode sombre</string>
     <string name="btn_sauvegarder">Sauvegarder</string>
     <!-- Messages d'erreur — ProfilActivity -->
     <string name="erreur_profil_nom_vide">Le nom ne peut pas être vide.</string>
     <string name="erreur_profil_poids_invalide">Le poids doit être supérieur à 0.</string>
-    <string name="erreur_profil_age_invalide">L\'âge doit être supérieur à 0.</string>
+    <string name="erreur_profil_date_invalide">La date de naissance doit être au format AAAA-MM-JJ.</string>
 
     <!-- Écran 3b — Statistiques -->
     <string name="titre_stats">Statistiques</string>
@@ -64,4 +67,3 @@
     <string name="menu_profil">Profil</string>
     <string name="menu_stats">Statistiques</string>
 </resources>
-
