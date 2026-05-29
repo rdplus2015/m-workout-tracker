@@ -1,11 +1,9 @@
 // ============================================================
 // GÉNÉRÉ AVEC ASSISTANCE IA — GitHub Copilot / Claude
 // ============================================================
-
 package com.crosemont.workouttracker.presenter
 
 import com.crosemont.workouttracker.contract.DetailSeanceContract
-import com.crosemont.workouttracker.model.DetailSeance
 import com.crosemont.workouttracker.model.Seance
 import com.crosemont.workouttracker.model.database.WorkoutRepository
 import org.junit.Before
@@ -30,7 +28,7 @@ class DetailSeancePresenterTest {
     @Mock
     lateinit var mockRepository: WorkoutRepository
 
-    // Le vprésentateur qu'on teste:  construit manuellement dans @Before
+    // Le présentateur qu'on teste : construit manuellement dans @Before
     private lateinit var presenter: DetailSeancePresenter
 
     @Before
@@ -42,7 +40,7 @@ class DetailSeancePresenterTest {
     // verify(never()) = vérifie qu'une méthode n'a PAS été appelée
     @Test
     fun `sauvegarderSeance avec nom vide appelle afficherErreur et non fermerEcran`() {
-        presenter.sauvegarderSeance(nom = "", date = "2026-04-30", duree = 60)
+        presenter.sauvegarderSeance(nom = "", date = "2026-04-30", dureeTexte = "60")
         verify(mockVue).afficherErreur(any())
         verify(mockVue, never()).fermerEcran()
     }
@@ -50,14 +48,14 @@ class DetailSeancePresenterTest {
     // Test 2 — exercice sans nom : erreur affichée
     @Test
     fun `ajouterExercice avec nom vide appelle afficherErreur`() {
-        presenter.ajouterExercice(nom = "", series = 3, reps = 10, poids = null)
+        presenter.ajouterExercice(nom = "", seriesTexte = "3", repsTexte = "10", poidsTexte = "")
         verify(mockVue).afficherErreur(any())
     }
 
     // Test 3 — séance valide : insertée dans le repository et écran fermé
     @Test
     fun `sauvegarderSeance valide insere la seance et ferme l ecran`() {
-        presenter.sauvegarderSeance(nom = "Jambes", date = "2026-04-30", duree = 60)
+        presenter.sauvegarderSeance(nom = "Jambes", date = "2026-04-30", dureeTexte = "60")
         verify(mockRepository).insererSeance(any())
         verify(mockVue).fermerEcran()
     }
