@@ -1,5 +1,3 @@
-
-
 // Certaines parties de ce fichier ont été développées avec l'aide de l'IA (Claude, Anthropic)
 
 package com.crosemont.workouttracker.view
@@ -16,7 +14,6 @@ import com.crosemont.workouttracker.contract.SeanceContract
 import com.crosemont.workouttracker.databinding.ActivitySeanceBinding
 import com.crosemont.workouttracker.model.Seance
 import com.crosemont.workouttracker.model.database.WorkoutRepository
-import com.crosemont.workouttracker.presenter.SeancePresenter
 import android.widget.Toast
 import com.crosemont.workouttracker.R
 
@@ -25,7 +22,7 @@ import android.view.MenuItem
 
 class SeanceActivity : AppCompatActivity(), SeanceContract.View {
     private lateinit var binding: ActivitySeanceBinding
-    private lateinit var presenter: SeancePresenter
+    private lateinit var presenter: SeanceContract.Presenter
     private lateinit var adapter: SeanceAdapter
 
     override fun onCreate(savedInstanceState: Bundle?) {

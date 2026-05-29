@@ -12,15 +12,15 @@ import com.crosemont.workouttracker.databinding.ActivityDetailSeanceBinding
 import com.crosemont.workouttracker.model.DetailSeance
 import com.crosemont.workouttracker.model.Seance
 import com.crosemont.workouttracker.model.database.WorkoutRepository
-import com.crosemont.workouttracker.presenter.DetailSeancePresenter
 import com.crosemont.workouttracker.R
+import com.crosemont.workouttracker.presenter.DetailSeancePresenter
 import java.util.Calendar
 
 // Écran 2- Détail d'une séance
 class DetailSeanceActivity : AppCompatActivity(), DetailSeanceContract.View {
 
     private lateinit var binding: ActivityDetailSeanceBinding
-    private lateinit var presenter: DetailSeancePresenter
+    private lateinit var presenter: DetailSeanceContract.Presenter
     private lateinit var adapter: ExerciceAdapter
     private var seanceId: Long = -1L
 

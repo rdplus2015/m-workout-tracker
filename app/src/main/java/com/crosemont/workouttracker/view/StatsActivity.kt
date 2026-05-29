@@ -17,7 +17,7 @@ import com.crosemont.workouttracker.presenter.StatsPresenter
 class StatsActivity : AppCompatActivity(), StatsContract.View {
 
     private lateinit var binding: ActivityStatsBinding
-    private lateinit var presenter: StatsPresenter
+    private lateinit var presenter: StatsContract.Presenter
     private lateinit var adapter: StatsAdapter
 
     override fun onCreate(savedInstanceState: Bundle?) {

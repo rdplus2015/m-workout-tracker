@@ -17,6 +17,6 @@ class WorkoutSettings(context: Context) {
 
     // Critère de tri sélectionné dans l'écran Statistiques
     var triStats: String
-        get() = prefs.getString(CLE_TRI_STATS, "nom") ?: "nom"
+        get() = prefs.getString(CLE_TRI_STATS, "") ?: ""
         set(value) = prefs.edit().putString(CLE_TRI_STATS, value).apply()
 }
