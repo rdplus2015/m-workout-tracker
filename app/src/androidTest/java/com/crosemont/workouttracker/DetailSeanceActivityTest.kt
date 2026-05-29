@@ -37,7 +37,7 @@ class DetailSeanceActivityTest {
 
     // La règle est initialisée après setUp — on utilise un Intent manuel
     @get:Rule
-    val activityRule = ActivityScenarioRule(
+    val activityRule = ActivityScenarioRule<DetailSeanceActivity>(
         Intent(
             InstrumentationRegistry.getInstrumentation().targetContext,
             DetailSeanceActivity::class.java
