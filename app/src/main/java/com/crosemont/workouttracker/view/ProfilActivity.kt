@@ -8,15 +8,15 @@ import com.crosemont.workouttracker.contract.ProfilContract
 import com.crosemont.workouttracker.databinding.ActivityProfilBinding
 import com.crosemont.workouttracker.model.Profil
 import com.crosemont.workouttracker.model.database.WorkoutRepository
-import com.crosemont.workouttracker.presenter.ProfilPresenter
 import com.crosemont.workouttracker.R
 import androidx.appcompat.app.AppCompatDelegate
+import com.crosemont.workouttracker.presenter.ProfilPresenter
 
 // Écran 3a - Profil utilisateur
 class ProfilActivity : AppCompatActivity(), ProfilContract.View {
 
     private lateinit var binding: ActivityProfilBinding
-    private lateinit var presenter: ProfilPresenter
+    private lateinit var presenter: ProfilContract.Presenter
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
