@@ -1,6 +1,7 @@
-package com.crosemont.workouttracker.presenter
 // Code généré à l'aide de Claude (Anthropic)
 // Tests unitaires du StatsPresenter
+
+package com.crosemont.workouttracker.presenter
 
 import com.crosemont.workouttracker.contract.StatsContract
 import com.crosemont.workouttracker.model.database.WorkoutRepository

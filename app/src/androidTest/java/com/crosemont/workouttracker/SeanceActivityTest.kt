@@ -1,3 +1,5 @@
+// Code généré à l'aide de Claude (Anthropic)
+
 package com.crosemont.workouttracker
 
 import androidx.test.espresso.Espresso.onView

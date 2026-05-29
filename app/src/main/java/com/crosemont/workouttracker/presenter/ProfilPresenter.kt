@@ -5,13 +5,6 @@ package com.crosemont.workouttracker.presenter
 import com.crosemont.workouttracker.contract.ProfilContract
 import com.crosemont.workouttracker.model.Profil
 import com.crosemont.workouttracker.model.database.WorkoutRepository
-// Note : j'aurais voulu utiliser java.time.LocalDate avec DateTimeFormatter.ISO_LOCAL_DATE
-// pour valider la date de naissance, mais cette API requiert Android API 26+.
-// Notre projet cible minSdk 24 — si je monte à 26, l'app ne roulera pas sur l'émulateur
-// du prof si sa version est inférieure. J'utilise donc un regex à la place.
-// import java.time.LocalDate
-// import java.time.format.DateTimeFormatter
-// import java.time.format.DateTimeParseException
 
 // Logique de l'écran Profil utilisateur
 class ProfilPresenter(
