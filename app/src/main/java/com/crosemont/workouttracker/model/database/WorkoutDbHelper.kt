@@ -10,7 +10,8 @@ class WorkoutDbHelper(context: Context) : SQLiteOpenHelper(
 ) {
     companion object {
         const val DATABASE_NAME = "workout.db"
-        const val DATABASE_VERSION = 1
+        // Incrémenté pour la migration age -> date_naissance
+        const val DATABASE_VERSION = 2
     }
 
     // Appelée UNE SEULE FOIS au premier lancement
@@ -20,7 +21,7 @@ class WorkoutDbHelper(context: Context) : SQLiteOpenHelper(
                 id INTEGER PRIMARY KEY AUTOINCREMENT,
                 nom TEXT NOT NULL,
                 poids_kg REAL NOT NULL,
-                age INTEGER NOT NULL,
+                date_naissance TEXT NOT NULL,
                 sexe TEXT NOT NULL
             )
         """.trimIndent())
@@ -47,11 +48,13 @@ class WorkoutDbHelper(context: Context) : SQLiteOpenHelper(
 
     // Appelée quand DATABASE_VERSION augmente
     override fun onUpgrade(db: SQLiteDatabase, oldVersion: Int, newVersion: Int) {
-        db.execSQL("DROP TABLE IF EXISTS exercices")
-        db.execSQL("DROP TABLE IF EXISTS seances")
-        db.execSQL("DROP TABLE IF EXISTS profil")
-        onCreate(db)
+        if (oldVersion < 2) {
+            // Migration : remplacer la colonne age par date_naissance
+            db.execSQL("ALTER TABLE profil ADD COLUMN date_naissance TEXT NOT NULL DEFAULT ''")
+            db.execSQL("ALTER TABLE profil DROP COLUMN age")
+        }
     }
+
     // Nécessaire pour que ON DELETE CASCADE fonctionne sur Android
     override fun onOpen(db: SQLiteDatabase) {
         super.onOpen(db)

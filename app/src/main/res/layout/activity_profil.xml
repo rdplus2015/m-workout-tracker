@@ -84,7 +84,7 @@
                         android:textSize="12sp"
                         android:textColor="@color/vert_clair"
                         android:layout_marginTop="4dp"
-                        android:text="— kg · — ans" />
+                        android:text="— kg · —" />
 
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
@@ -117,7 +117,7 @@
                         android:id="@+id/switchDarkMode"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="Mode sombre"
+                        android:text="@string/label_mode_sombre"
                         android:textColor="@color/texte_principal"
                         android:layout_marginBottom="14dp"
                         app:thumbTint="@color/vert_clair"
@@ -128,7 +128,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginBottom="10dp"
-                        android:hint="Nom">
+                        android:hint="@string/hint_nom">
                         <com.google.android.material.textfield.TextInputEditText
                             android:id="@+id/editNom"
                             android:layout_width="match_parent"
@@ -149,7 +149,7 @@
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
                             android:layout_marginEnd="6dp"
-                            android:hint="Poids (kg)">
+                            android:hint="@string/hint_poids_profil">
                             <com.google.android.material.textfield.TextInputEditText
                                 android:id="@+id/editPoids"
                                 android:layout_width="match_parent"
@@ -164,13 +164,13 @@
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
                             android:layout_marginStart="6dp"
-                            android:hint="Âge">
+                            android:hint="@string/hint_date_naissance">
                             <com.google.android.material.textfield.TextInputEditText
-                                android:id="@+id/editAge"
+                                android:id="@+id/editDateNaissance"
                                 android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
                                 android:textSize="15sp"
-                                android:inputType="number" />
+                                android:inputType="text" />
                         </com.google.android.material.textfield.TextInputLayout>
 
                     </LinearLayout>
@@ -203,15 +203,24 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="@string/radio_femme"
+                            android:layout_marginEnd="16dp"
+                            android:buttonTint="@color/vert_clair" />
+
+                        <com.google.android.material.radiobutton.MaterialRadioButton
+                            android:id="@+id/radioAutre"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/radio_autre"
                             android:buttonTint="@color/vert_clair" />
 
                     </RadioGroup>
+
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/btnSauvegarderProfil"
                         style="@style/BoutonPrincipal"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="Sauvegarder"
+                        android:text="@string/btn_sauvegarder"
                         android:textAllCaps="false"
                         android:paddingTop="16dp"
                         android:paddingBottom="16dp"

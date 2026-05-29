@@ -19,6 +19,7 @@ import com.crosemont.workouttracker.R
 
 import android.view.Menu
 import android.view.MenuItem
+import com.crosemont.workouttracker.presenter.SeancePresenter
 
 class SeanceActivity : AppCompatActivity(), SeanceContract.View {
     private lateinit var binding: ActivitySeanceBinding

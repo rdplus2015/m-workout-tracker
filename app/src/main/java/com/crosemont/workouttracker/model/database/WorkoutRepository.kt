@@ -1,4 +1,4 @@
-// Important : certaines fonctions ont été développées avec l’aide de l’intelligence artificielle Claude (Anthropic)
+// Important : certaines fonctions ont été développées avec l'aide de l'intelligence artificielle Claude (Anthropic)
 
 package com.crosemont.workouttracker.model.database
 
@@ -157,7 +157,7 @@ class WorkoutRepository(context: Context) {
             put("id", 1)
             put("nom", profil.nom)
             put("poids_kg", profil.poids_kg)
-            put("age", profil.age)
+            put("date_naissance", profil.dateNaissance)
             put("sexe", profil.sexe)
         }
         helper.writableDatabase.insertWithOnConflict(
@@ -174,7 +174,7 @@ class WorkoutRepository(context: Context) {
                 id = it.getLong(it.getColumnIndexOrThrow("id")),
                 nom = it.getString(it.getColumnIndexOrThrow("nom")),
                 poids_kg = it.getDouble(it.getColumnIndexOrThrow("poids_kg")),
-                age = it.getInt(it.getColumnIndexOrThrow("age")),
+                dateNaissance = it.getString(it.getColumnIndexOrThrow("date_naissance")),
                 sexe = it.getString(it.getColumnIndexOrThrow("sexe"))
             ) else null
         }
