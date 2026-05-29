@@ -1,3 +1,5 @@
+// Note : certaines fonctions ont été écrites avec l'aide de l'IA (Claude AI)
+
 package com.crosemont.workouttracker.view
 
 import android.view.LayoutInflater
