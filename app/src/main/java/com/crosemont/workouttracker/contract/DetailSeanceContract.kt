@@ -21,8 +21,8 @@ interface DetailSeanceContract {
 
     interface Presenter {
         fun chargerSeance(id: Long)
-        fun sauvegarderSeance(nom: String, date: String, duree: Int)
-        fun ajouterExercice(nom: String, series: Int, reps: Int, poids: Double?)
+        fun sauvegarderSeance(nom: String, date: String, dureeTexte: String)
+        fun ajouterExercice(nom: String, seriesTexte: String, repsTexte: String, poidsTexte: String)
         fun supprimerExercice(id: Long)
     }
 }

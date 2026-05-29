@@ -28,8 +28,7 @@ class StatsActivity : AppCompatActivity(), StatsContract.View {
         binding.toolbar.setNavigationOnClickListener { finish() }
 
         val repository = WorkoutRepository(this)
-        val settings = WorkoutSettings(this)
-        presenter = StatsPresenter(this, repository, settings)
+        presenter = StatsPresenter(this, repository, WorkoutSettings(this))
 
         adapter = StatsAdapter(emptyList())
         binding.recyclerStats.layoutManager = LinearLayoutManager(this)
@@ -37,12 +36,6 @@ class StatsActivity : AppCompatActivity(), StatsContract.View {
 
         presenter.chargerStats()
         presenter.chargerTotaux()
-
-        val filtreSauvegarde = settings.triStats
-        if (filtreSauvegarde.isNotBlank()) {
-            binding.editFiltreExercice.setText(filtreSauvegarde)
-            presenter.filtrerParExercice(filtreSauvegarde)
-        }
 
 
         binding.editFiltreExercice.addTextChangedListener(object : android.text.TextWatcher {
@@ -61,6 +54,10 @@ class StatsActivity : AppCompatActivity(), StatsContract.View {
 
     override fun afficherStats(liste: List<StatistiqueExercice>) {
         adapter.mettreAJour(liste)
+    }
+
+    override fun afficherFiltre(filtre: String) {
+        binding.editFiltreExercice.setText(filtre)
     }
 
     override fun afficherErreur(message: StatsContract.MessageErreur) {

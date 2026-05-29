@@ -1,4 +1,4 @@
-// Important : certaines fonctions ont été développées avec l’aide de l’intelligence artificielle Gemini de Google.
+// Important : certaines fonctions ont été développées avec l'aide de l'intelligence artificielle Gemini de Google.
 
 package com.crosemont.workouttracker.presenter
 
@@ -29,12 +29,13 @@ class DetailSeancePresenter(
         vue.afficherExercices(exercices)
     }
 
-    // Sauvegarde une nouvelle séance
-    override fun sauvegarderSeance(nom: String, date: String, duree: Int) {
+    // Conversion et validation des données brutes, puis sauvegarde de la séance
+    override fun sauvegarderSeance(nom: String, date: String, dureeTexte: String) {
         if (nom.isBlank()) {
             vue.afficherErreur(DetailSeanceContract.MessageErreur.NomVide)
             return
         }
+        val duree = dureeTexte.toIntOrNull() ?: 0
         if (duree < 0) {
             vue.afficherErreur(DetailSeanceContract.MessageErreur.DureeInvalide)
             return
@@ -53,19 +54,15 @@ class DetailSeancePresenter(
         vue.fermerEcran()
     }
 
-    // Ajoute un exercice à la séance courante
-    override fun ajouterExercice(
-        nom: String,
-        series: Int,
-        reps: Int,
-        poids: Double?
-    ) {
-
-        // Validation du nom de l'exercice
+    // Conversion et validation des données brutes, puis ajout de l'exercice
+    override fun ajouterExercice(nom: String, seriesTexte: String, repsTexte: String, poidsTexte: String) {
         if (nom.isBlank()) {
             vue.afficherErreur(DetailSeanceContract.MessageErreur.NomExerciceVide)
             return
         }
+        val series = seriesTexte.toIntOrNull() ?: 0
+        val reps = repsTexte.toIntOrNull() ?: 0
+        val poids = poidsTexte.toDoubleOrNull()
 
         val exercice = DetailSeance(
             seance_id = seanceIdCourant,

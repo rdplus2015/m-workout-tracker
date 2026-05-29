@@ -62,7 +62,7 @@ class ProfilActivity : AppCompatActivity(), ProfilContract.View {
 
     override fun afficherProfil(profil: Profil) {
         binding.editNom.setText(profil.nom)
-        binding.editPoids.setText(if (profil.poids_kg > 0) profil.poids_kg.toString() else "")
+        binding.editPoids.setText(if (profil.poids_lbs > 0) profil.poids_lbs.toString() else "")
         binding.editDateNaissance.setText(profil.dateNaissance)
 
         when (profil.sexe) {
@@ -81,7 +81,7 @@ class ProfilActivity : AppCompatActivity(), ProfilContract.View {
 
         // Résumé sous l'avatar
         binding.txtNomResume.text = if (profil.nom.isNotBlank()) profil.nom else "—"
-        val poidsText = if (profil.poids_kg > 0) "${profil.poids_kg} kg" else "— kg"
+        val poidsText = if (profil.poids_lbs > 0) "${profil.poids_lbs} lbs" else "— lbs"
         val dateText = if (profil.dateNaissance.isNotBlank()) profil.dateNaissance else "—"
         binding.txtResumeInfos.text = "$poidsText · $dateText"
     }

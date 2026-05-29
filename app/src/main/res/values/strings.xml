@@ -42,7 +42,7 @@
     <string name="titre_profil">Mon profil</string>
     <string name="label_infos_personnelles">Informations personnelles</string>
     <string name="hint_nom">Nom</string>
-    <string name="hint_poids_profil">Poids (kg)</string>
+    <string name="hint_poids_profil">Poids (lbs)</string>
     <string name="hint_age">Âge</string>
     <string name="label_sexe">Sexe</string>
     <string name="radio_homme">Homme</string>

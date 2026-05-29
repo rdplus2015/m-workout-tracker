@@ -10,7 +10,7 @@ class WorkoutDbHelper(context: Context) : SQLiteOpenHelper(
 ) {
     companion object {
         const val DATABASE_NAME = "workout.db"
-        // Incrémenté pour la migration age -> date_naissance
+        // Version 2 : age -> date_naissance, poids_kg -> poids_lbs
         const val DATABASE_VERSION = 2
     }
 
@@ -20,7 +20,7 @@ class WorkoutDbHelper(context: Context) : SQLiteOpenHelper(
             CREATE TABLE profil (
                 id INTEGER PRIMARY KEY AUTOINCREMENT,
                 nom TEXT NOT NULL,
-                poids_kg REAL NOT NULL,
+                poids_lbs REAL NOT NULL,
                 date_naissance TEXT NOT NULL,
                 sexe TEXT NOT NULL
             )
@@ -49,9 +49,11 @@ class WorkoutDbHelper(context: Context) : SQLiteOpenHelper(
     // Appelée quand DATABASE_VERSION augmente
     override fun onUpgrade(db: SQLiteDatabase, oldVersion: Int, newVersion: Int) {
         if (oldVersion < 2) {
-            // Migration : remplacer la colonne age par date_naissance
+            // Migration : age -> date_naissance, poids_kg -> poids_lbs dans la table profil
             db.execSQL("ALTER TABLE profil ADD COLUMN date_naissance TEXT NOT NULL DEFAULT ''")
+            db.execSQL("ALTER TABLE profil ADD COLUMN poids_lbs REAL NOT NULL DEFAULT 0.0")
             db.execSQL("ALTER TABLE profil DROP COLUMN age")
+            db.execSQL("ALTER TABLE profil DROP COLUMN poids_kg")
         }
     }
 

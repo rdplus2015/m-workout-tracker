@@ -12,8 +12,8 @@ import com.crosemont.workouttracker.databinding.ActivityDetailSeanceBinding
 import com.crosemont.workouttracker.model.DetailSeance
 import com.crosemont.workouttracker.model.Seance
 import com.crosemont.workouttracker.model.database.WorkoutRepository
-import com.crosemont.workouttracker.R
 import com.crosemont.workouttracker.presenter.DetailSeancePresenter
+import com.crosemont.workouttracker.R
 import java.util.Calendar
 
 // Écran 2- Détail d'une séance
@@ -68,10 +68,11 @@ class DetailSeanceActivity : AppCompatActivity(), DetailSeanceContract.View {
 
         // Bouton Sauvegarder - délègue au Présentateur
         binding.btnSauvegarderSeance.setOnClickListener {
-            val nom = binding.editNomSeance.text.toString()
-            val date = binding.editDateSeance.text.toString()
-            val duree = binding.editDureeSeance.text.toString().toIntOrNull() ?: 0
-            presenter.sauvegarderSeance(nom, date, duree)
+            presenter.sauvegarderSeance(
+                nom = binding.editNomSeance.text.toString(),
+                date = binding.editDateSeance.text.toString(),
+                dureeTexte = binding.editDureeSeance.text.toString()
+            )
         }
 
         // Bouton afficher le formulaire d'ajout d'exercice
@@ -92,11 +93,12 @@ class DetailSeanceActivity : AppCompatActivity(), DetailSeanceContract.View {
 
         // Bouton Valider l'ajout d'exercice
         binding.btnValiderExercice.setOnClickListener {
-            val nom = binding.editNomExercice.text.toString()
-            val series = binding.editSeries.text.toString().toIntOrNull() ?: 0
-            val reps = binding.editRepetitions.text.toString().toIntOrNull() ?: 0
-            val poids = binding.editPoidsExercice.text.toString().toDoubleOrNull()
-            presenter.ajouterExercice(nom, series, reps, poids)
+            presenter.ajouterExercice(
+                nom = binding.editNomExercice.text.toString(),
+                seriesTexte = binding.editSeries.text.toString(),
+                repsTexte = binding.editRepetitions.text.toString(),
+                poidsTexte = binding.editPoidsExercice.text.toString()
+            )
             binding.carteFormulaireExercice.visibility = View.GONE
             binding.btnAfficherFormulaireExercice.visibility = View.VISIBLE
             viderFormulaireExercice()

@@ -5,10 +5,13 @@ package com.crosemont.workouttracker.presenter
 import com.crosemont.workouttracker.contract.ProfilContract
 import com.crosemont.workouttracker.model.Profil
 import com.crosemont.workouttracker.model.database.WorkoutRepository
-// Hors notes de cours : java.time.LocalDate et ChronoUnit pour le calcul d'âge à partir d'une date
-import java.time.LocalDate
-import java.time.format.DateTimeFormatter
-import java.time.format.DateTimeParseException
+// Note : j'aurais voulu utiliser java.time.LocalDate avec DateTimeFormatter.ISO_LOCAL_DATE
+// pour valider la date de naissance, mais cette API requiert Android API 26+.
+// Notre projet cible minSdk 24 — si je monte à 26, l'app ne roulera pas sur l'émulateur
+// du prof si sa version est inférieure. J'utilise donc un regex à la place.
+// import java.time.LocalDate
+// import java.time.format.DateTimeFormatter
+// import java.time.format.DateTimeParseException
 
 // Logique de l'écran Profil utilisateur
 class ProfilPresenter(
@@ -20,7 +23,7 @@ class ProfilPresenter(
         val profil = repository.obtenirProfil()
         if (profil == null) {
             // Aucun profil enregistré: afficher un profil vide par défaut
-            vue.afficherProfil(Profil(nom = "", poids_kg = 0.0, dateNaissance = "", sexe = ""))
+            vue.afficherProfil(Profil(nom = "", poids_lbs = 0.0, dateNaissance = "", sexe = ""))
         } else {
             vue.afficherProfil(profil)
         }
@@ -46,13 +49,9 @@ class ProfilPresenter(
             return
         }
         // Validation de la date de naissance - format attendu : YYYY-MM-DD
-        val dateValide = try {
-            LocalDate.parse(dateNaissanceTexte, DateTimeFormatter.ISO_LOCAL_DATE)
-            true
-        } catch (e: DateTimeParseException) {
-            false
-        }
-        if (!dateValide || dateNaissanceTexte.isBlank()) {
+        // Regex compatible API 24+ (java.time requiert API 26)
+        val regexDate = Regex("""^\d{4}-\d{2}-\d{2}$""")
+        if (dateNaissanceTexte.isBlank() || !regexDate.matches(dateNaissanceTexte)) {
             vue.afficherErreur(ProfilContract.MessageErreur.DateNaissanceInvalide)
             return
         }
@@ -64,7 +63,7 @@ class ProfilPresenter(
             else -> ""
         }
 
-        val profil = Profil(nom = nom, poids_kg = poids, dateNaissance = dateNaissanceTexte, sexe = sexe)
+        val profil = Profil(nom = nom, poids_lbs = poids, dateNaissance = dateNaissanceTexte, sexe = sexe)
         repository.insererOuMettreAJourProfil(profil)
         vue.afficherProfil(profil)
     }
