@@ -1,9 +1,11 @@
 // Certaines parties de ce fichier ont été développées avec l'aide de l'IA (Claude, Anthropic)
 package com.crosemont.workouttracker.view
 
+import android.app.DatePickerDialog
 import android.os.Bundle
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
+import java.util.Calendar
 import com.crosemont.workouttracker.contract.ProfilContract
 import com.crosemont.workouttracker.databinding.ActivityProfilBinding
 import com.crosemont.workouttracker.model.Profil
@@ -30,6 +32,26 @@ class ProfilActivity : AppCompatActivity(), ProfilContract.View {
         presenter = ProfilPresenter(this, repository)
 
         presenter.chargerProfil()
+
+        // DatePickerDialog au clic sur le champ date de naissance
+        binding.editDateNaissance.isFocusable = false
+        binding.editDateNaissance.isClickable = true
+        binding.editDateNaissance.setOnClickListener {
+            val cal = Calendar.getInstance()
+            val anneeDefaut = binding.editDateNaissance.text.toString()
+                .split("-").firstOrNull()?.toIntOrNull() ?: 2000
+            DatePickerDialog(
+                this,
+                { _, annee, mois, jour ->
+                    binding.editDateNaissance.setText(
+                        String.format("%04d-%02d-%02d", annee, mois + 1, jour)
+                    )
+                },
+                anneeDefaut,
+                cal.get(Calendar.MONTH),
+                cal.get(Calendar.DAY_OF_MONTH)
+            ).show()
+        }
 
         // Bouton Sauvegarder
         binding.btnSauvegarderProfil.setOnClickListener {
@@ -83,7 +105,11 @@ class ProfilActivity : AppCompatActivity(), ProfilContract.View {
         binding.txtNomResume.text = if (profil.nom.isNotBlank()) profil.nom else "—"
         val poidsText = if (profil.poids_lbs > 0) "${profil.poids_lbs} lbs" else "— lbs"
         val dateText = if (profil.dateNaissance.isNotBlank()) profil.dateNaissance else "—"
-        binding.txtResumeInfos.text = "$poidsText · $dateText"
+        // Calcul d'âge : annéeCourante - annéeNaissance (compatible API 24, sans java.time)
+        val anneeNaissance = profil.dateNaissance.split("-").firstOrNull()?.toIntOrNull()
+        val anneeCourante = Calendar.getInstance().get(Calendar.YEAR)
+        val ageText = if (anneeNaissance != null) "${anneeCourante - anneeNaissance} ans" else "— ans"
+        binding.txtResumeInfos.text = "$poidsText · $ageText · $dateText"
     }
 
     override fun afficherErreur(message: ProfilContract.MessageErreur) {

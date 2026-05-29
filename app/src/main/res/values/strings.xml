@@ -48,7 +48,7 @@
     <string name="radio_homme">Homme</string>
     <string name="radio_femme">Femme</string>
     <string name="radio_autre">Autre</string>
-    <string name="hint_date_naissance">Date de naissance (AAAA-MM-JJ)</string>
+    <string name="hint_date_naissance">Naissance</string>
     <string name="label_mode_sombre">Mode sombre</string>
     <string name="btn_sauvegarder">Sauvegarder</string>
     <!-- Messages d'erreur — ProfilActivity -->
