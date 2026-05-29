@@ -11,15 +11,34 @@
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
         android:theme="@style/Theme.WorkoutTracker">
+
+        <!-- Point d'entrée de l'application -->
         <activity
-            android:name=".MainActivity"
+            android:name=".view.SeanceActivity"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
-
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+
+        <!--  Écran 2 — Détail d'une séance  -->
+        <!--  parentActivityName active le bouton Retour dans la toolbar automatiquement  -->
+        <activity
+            android:name=".view.DetailSeanceActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize"
+            android:parentActivityName=".view.SeanceActivity"/>
+
+        <activity
+            android:name=".view.ProfilActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
+
+        <activity
+            android:name=".view.StatsActivity"
+            android:exported="false" />
     </application>
 
 </manifest>

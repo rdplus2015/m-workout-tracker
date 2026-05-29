@@ -1,3 +1,69 @@
 <resources>
     <string name="app_name">workoutTracker</string>
+    <!-- Ce fichier a été généré avec l'aide de l'IA (Claude, Anthropic) -->
+    <!-- Écran 1 — Séances -->
+    <string name="titre_seances">Mes séances</string>
+    <string name="hint_recherche">Rechercher une séance…</string>
+    <string name="desc_fab_ajouter">Ajouter une séance</string>
+    <string name="titre_supprimer_seance">Supprimer la séance ?</string>
+    <string name="msg_supprimer_seance">Cette action supprimera aussi tous les exercices de cette séance.</string>
+    <string name="btn_supprimer">Supprimer</string>
+    <string name="btn_annuler">Annuler</string>
+    <string name="format_duree">%d min</string>
+    <string name="extra_seance_id">SEANCE_ID</string>
+    <!-- Messages d'erreur — SeanceActivity -->
+    <string name="erreur_chargement">Erreur lors du chargement des séances.</string>
+    <string name="erreur_suppression">Erreur lors de la suppression.</string>
+    <string name="aucun_resultat">Aucun résultat trouvé.</string>
+
+
+    <!-- Écran 2 — Détails Séances -->
+    <string name="titre_detail_seance">Détail de la séance</string>
+    <string name="hint_nom_seance">Nom de la séance</string>
+    <string name="hint_date_seance">Date (YYYY-MM-DD)</string>
+    <string name="hint_duree_seance">Durée (minutes)</string>
+    <string name="btn_sauvegarder_seance">Sauvegarder la séance</string>
+    <string name="titre_exercices">Exercices</string>
+    <string name="btn_ajouter_exercice">+ Ajouter un exercice</string>
+    <string name="titre_nouvel_exercice">Nouvel exercice</string>
+    <string name="hint_nom_exercice">Nom de l\'exercice</string>
+    <string name="hint_series">Séries</string>
+    <string name="hint_repetitions">Répétitions</string>
+    <string name="hint_poids">Poids (kg) — optionnel</string>
+    <string name="btn_valider">Ajouter</string>
+    <string name="label_infos_seance">Informations de la séance</string>
+
+    <!-- Messages d'erreur — DetailSeanceActivity -->
+    <string name="erreur_nom_vide">Le nom de la séance ne peut pas être vide.</string>
+    <string name="erreur_duree_invalide">La durée doit être un nombre positif.</string>
+    <string name="erreur_nom_exercice_vide">Le nom de l\'exercice ne peut pas être vide.</string>
+
+    <!-- Écran 3a — Profil -->
+    <string name="titre_profil">Mon profil</string>
+    <string name="label_infos_personnelles">Informations personnelles</string>
+    <string name="hint_nom">Nom</string>
+    <string name="hint_poids_profil">Poids (lbs)</string>
+    <string name="hint_age">Âge</string>
+    <string name="label_sexe">Sexe</string>
+    <string name="radio_homme">Homme</string>
+    <string name="radio_femme">Femme</string>
+    <string name="radio_autre">Autre</string>
+    <string name="hint_date_naissance">Naissance</string>
+    <string name="label_mode_sombre">Mode sombre</string>
+    <string name="btn_sauvegarder">Sauvegarder</string>
+    <!-- Messages d'erreur — ProfilActivity -->
+    <string name="erreur_profil_nom_vide">Le nom ne peut pas être vide.</string>
+    <string name="erreur_profil_poids_invalide">Le poids doit être supérieur à 0.</string>
+    <string name="erreur_profil_date_invalide">La date de naissance doit être au format AAAA-MM-JJ.</string>
+
+    <!-- Écran 3b — Statistiques -->
+    <string name="titre_stats">Statistiques</string>
+    <string name="hint_filtre_exercice">Filtrer par exercice</string>
+    <!-- Messages d'erreur — StatsActivity -->
+    <string name="erreur_stats_chargement">Erreur lors du chargement des statistiques.</string>
+    <string name="erreur_stats_aucun_resultat">Aucune statistique disponible. Ajoutez des exercices avec des poids.</string>
+
+    <!-- Menu -->
+    <string name="menu_profil">Profil</string>
+    <string name="menu_stats">Statistiques</string>
 </resources>

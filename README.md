@@ -1,93 +1,216 @@
-# workoutTracker
+# WorkoutTracker
 
+Application Android native de suivi d'entraînement, développée en Kotlin dans le cadre du cours 420-G25-RO Applications natives 2 — Hiver 2026.
 
+---
 
-## Getting started
+## Membres de l'équipe
 
-To make it easy for you to get started with GitLab, here's a list of recommended next steps.
+| Nom | DA | Rôle |
+|-----|----|------|
+| Otoko Okitasombo, Ridi | 6200167 | Chef de projet · Écran 1 · Base de données · Gestion Git |
+| Gil, Noémie | 2124464 | Écran 2 · Interface graphique (XML, thèmes, mode sombre) |
+| Ceide, Lawens Dufrens | 2424553 | Écran 3 · Profil · Statistiques |
 
-Already a pro? Just edit this README.md and make it your own. Want to make it easy? [Use the template at the bottom](#editing-this-readme)!
-
-## Add your files
-
-* [Create](https://docs.gitlab.com/user/project/repository/web_editor/#create-a-file) or [upload](https://docs.gitlab.com/user/project/repository/web_editor/#upload-a-file) files
-* [Add files using the command line](https://docs.gitlab.com/topics/git/add_files/#add-files-to-a-git-repository) or push an existing Git repository with the following command:
-
-```
-cd existing_repo
-git remote add origin https://git.dti.crosemont.quebec/6200167/workouttracker.git
-git branch -M main
-git push -uf origin main
-```
-
-## Integrate with your tools
-
-* [Set up project integrations](https://git.dti.crosemont.quebec/6200167/workouttracker/-/settings/integrations)
-
-## Collaborate with your team
-
-* [Invite team members and collaborators](https://docs.gitlab.com/user/project/members/)
-* [Create a new merge request](https://docs.gitlab.com/user/project/merge_requests/creating_merge_requests/)
-* [Automatically close issues from merge requests](https://docs.gitlab.com/user/project/issues/managing_issues/#closing-issues-automatically)
-* [Enable merge request approvals](https://docs.gitlab.com/user/project/merge_requests/approvals/)
-* [Set auto-merge](https://docs.gitlab.com/user/project/merge_requests/auto_merge/)
-
-## Test and Deploy
-
-Use the built-in continuous integration in GitLab.
-
-* [Get started with GitLab CI/CD](https://docs.gitlab.com/ci/quick_start/)
-* [Analyze your code for known vulnerabilities with Static Application Security Testing (SAST)](https://docs.gitlab.com/user/application_security/sast/)
-* [Deploy to Kubernetes, Amazon EC2, or Amazon ECS using Auto Deploy](https://docs.gitlab.com/topics/autodevops/requirements/)
-* [Use pull-based deployments for improved Kubernetes management](https://docs.gitlab.com/user/clusters/agent/)
-* [Set up protected environments](https://docs.gitlab.com/ci/environments/protected_environments/)
-
-***
-
-# Editing this README
-
-When you're ready to make this README your own, just edit this file and use the handy template below (or feel free to structure it however you want - this is just a starting point!). Thanks to [makeareadme.com](https://www.makeareadme.com/) for this template.
-
-## Suggestions for a good README
-
-Every project is different, so consider which of these sections apply to yours. The sections used in the template are suggestions for most open source projects. Also keep in mind that while a README can be too long and detailed, too long is better than too short. If you think your README is too long, consider utilizing another form of documentation rather than cutting out information.
-
-## Name
-Choose a self-explaining name for your project.
+---
 
 ## Description
-Let people know what your project can do specifically. Provide context and add a link to any reference visitors might be unfamiliar with. A list of Features or a Background subsection can also be added here. If there are alternatives to your project, this is a good place to list differentiating factors.
 
-## Badges
-On some READMEs, you may see small images that convey metadata, such as whether or not all the tests are passing for the project. You can use Shields to add some to your README. Many services also have instructions for adding a badge.
+WorkoutTracker permet de créer des séances d'entraînement, d'y ajouter des exercices, de consulter un profil utilisateur et de visualiser des statistiques de progression. Les données sont stockées localement via SQLite sans dépendance externe. L'application inclut un mode sombre.
 
-## Visuals
-Depending on what you are making, it can be a good idea to include screenshots or even a video (you'll frequently see GIFs rather than actual videos). Tools like ttygif can help, but check out Asciinema for a more sophisticated method.
+L'application suit l'architecture MVP (Modèle-Vue-Présentateur) avec une séparation stricte des responsabilités : aucune logique métier dans les activités.
+
+---
+
+## Fonctionnalités
+
+- Créer, modifier et supprimer des séances d'entraînement
+- Ajouter des exercices à une séance (séries, répétitions, poids)
+- Sélectionner la date d'une séance via `DatePickerDialog`
+- Profil utilisateur : nom, poids en livres, date de naissance avec calcul d'âge automatique, genre (Homme / Femme / Autre)
+- Statistiques par exercice : meilleur poids, 1RM (formule d'Epley avec les vraies répétitions), calories estimées (formule MET)
+- Filtre de recherche sur les statistiques, sauvegardé entre les sessions via `SharedPreferences`
+- Mode sombre via switch dans l'écran profil
+- Sauvegarde de l'état des formulaires à la rotation d'écran (`onSaveInstanceState`)
+
+---
+
+## Architecture MVP
+
+```
+Vue (Activities + Adapters + Layouts XML)
+        ↕  Contrats (interfaces)
+Présentateur (Presenters — logique, validations, conversions)
+        ↕
+Modèle (WorkoutRepository + WorkoutDbHelper + data classes)
+```
+
+### Couches
+
+**Modèle**
+- `Seance.kt` — données d'une séance
+- `DetailSeance.kt` — données d'un exercice
+- `Profil.kt` — données du profil utilisateur (constantes `SEXE_HOMME`, `SEXE_FEMME`, `SEXE_AUTRE`)
+- `StatistiqueExercice.kt` — données calculées par exercice
+- `WorkoutDbHelper.kt` — création et migration de la base de données SQLite (v2)
+- `WorkoutRepository.kt` — toutes les opérations CRUD et requêtes (JOIN, GROUP BY, LIKE, ORDER BY)
+- `WorkoutSettings.kt` — encapsulation des `SharedPreferences`
+
+**Vue**
+- `SeanceActivity.kt` — liste des séances avec recherche en temps réel
+- `DetailSeanceActivity.kt` — formulaire séance + liste des exercices
+- `ProfilActivity.kt` — profil utilisateur avec avatar et résumé
+- `StatsActivity.kt` — statistiques filtrables
+- `SeanceAdapter.kt` — adaptateur RecyclerView pour les séances
+- `ExerciceAdapter.kt` — adaptateur RecyclerView pour les exercices
+- `StatsAdapter.kt` — adaptateur RecyclerView pour les statistiques
+
+**Présentateur**
+- `SeancePresenter.kt`
+- `DetailSeancePresenter.kt`
+- `ProfilPresenter.kt`
+- `StatsPresenter.kt`
+
+**Contrats**
+- `SeanceContract.kt`
+- `DetailSeanceContract.kt`
+- `ProfilContract.kt`
+- `StatsContract.kt`
+
+---
+
+## Base de données SQLite
+
+Version actuelle : **2**
+
+### Schéma
+
+```
+profil
+  id INTEGER PK
+  nom TEXT
+  poids_lbs REAL
+  date_naissance TEXT
+  sexe TEXT
+
+seances
+  id INTEGER PK
+  nom TEXT
+  date TEXT
+  duree_min INTEGER
+
+exercices
+  id INTEGER PK
+  seance_id INTEGER FK → seances(id) ON DELETE CASCADE
+  nom TEXT
+  series INTEGER
+  repetitions INTEGER
+  poids_kg REAL
+```
+
+### Migration v1 → v2
+
+- Colonne `age` remplacée par `date_naissance`
+- Colonne `poids_kg` remplacée par `poids_lbs` dans la table `profil`
+
+### Requêtes clés
+
+- `LIKE` — recherche de séances par nom
+- `ORDER BY date DESC` — tri des séances
+- `JOIN + GROUP BY` — calcul des statistiques par exercice
+- `COUNT(*)` — totaux pour l'écran statistiques
+
+---
 
 ## Installation
-Within a particular ecosystem, there may be a common way of installing things, such as using Yarn, NuGet, or Homebrew. However, consider the possibility that whoever is reading your README is a novice and would like more guidance. Listing specific steps helps remove ambiguity and gets people to using your project as quickly as possible. If it only runs in a specific context like a particular programming language version or operating system or has dependencies that have to be installed manually, also add a Requirements subsection.
 
-## Usage
-Use examples liberally, and show the expected output if you can. It's helpful to have inline the smallest example of usage that you can demonstrate, while providing links to more sophisticated examples if they are too long to reasonably include in the README.
+1. Cloner le dépôt
+2. Ouvrir le projet dans Android Studio (version Electric Eel ou plus récente)
+3. Laisser Gradle synchroniser les dépendances
+4. Lancer l'application sur un émulateur ou appareil physique **(API 24+)**
 
-## Support
-Tell people where they can go to for help. It can be any combination of an issue tracker, a chat room, an email address, etc.
+---
 
-## Roadmap
-If you have ideas for releases in the future, it is a good idea to list them in the README.
+## Exécution des tests
 
-## Contributing
-State if you are open to contributions and what your requirements are for accepting them.
+### Tests unitaires (sans émulateur)
 
-For people who want to make changes to your project, it's helpful to have some documentation on how to get started. Perhaps there is a script that they should run or some environment variables that they need to set. Make these steps explicit. These instructions could also be useful to your future self.
+```bash
+./gradlew test
+```
 
-You can also document commands to lint the code or run tests. These steps help to ensure high code quality and reduce the likelihood that the changes inadvertently break something. Having instructions for running tests is especially helpful if it requires external setup, such as starting a Selenium server for testing in a browser.
+Ou dans Android Studio : clic droit sur le dossier `test/` → Run
 
-## Authors and acknowledgment
-Show your appreciation to those who have contributed to the project.
+Fichiers :
+- `SeancePresenterTest.kt`
+- `DetailSeancePresenterTest.kt`
+- `ProfilPresenterTest.kt`
+- `StatsPresenterTest.kt`
 
-## License
-For open source projects, say how it is licensed.
+### Tests bout-en-bout Espresso (émulateur requis)
 
-## Project status
-If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.
+```bash
+./gradlew connectedAndroidTest
+```
+
+Ou dans Android Studio : clic droit sur le dossier `androidTest/` → Run
+
+Fichiers :
+- `SeanceActivityTest.kt` — créer une séance et vérifier l'affichage
+- `DetailSeanceActivityTest.kt` — ajouter un exercice et vérifier le RecyclerView
+- `StatsActivityTest.kt` — vérifier le calcul 1RM dans les statistiques
+- `ProfilActivityTest.kt` — saisir un profil et vérifier le résumé
+
+---
+
+## Technologies utilisées
+
+- Kotlin
+- Android SDK (API 24+)
+- Architecture MVP avec contrats (interfaces)
+- SQLite via `SQLiteOpenHelper` (sans ORM)
+- RecyclerView + Adapter + ViewHolder
+- SharedPreferences
+- DatePickerDialog
+- JUnit 4 + Mockito (tests unitaires)
+- Espresso (tests bout-en-bout)
+
+---
+
+## Répartition des tâches
+
+| Tâche | Responsable principal | Support |
+|-------|-----------------------|---------|
+| Setup projet + structure MVP | Ridi | Tous |
+| Data classes Kotlin | Ridi | Tous |
+| Contrats MVP (interfaces) | Ridi | Tous |
+| Base de données SQLite (`WorkoutDbHelper`, `WorkoutRepository`) | Ridi | — |
+| `SeancePresenter` + tests unitaires | Ridi | — |
+| `SeanceActivity` — Écran 1 | Ridi | — |
+| Gestion Git (branches, merges, revues de code) | Ridi | — |
+| Test E2E `SeanceActivityTest` | Ridi | — |
+| `DetailSeancePresenter` + tests unitaires | Noémie | — |
+| `DetailSeanceActivity` — Écran 2 | Noémie | — |
+| Interface graphique (XML, styles, thèmes, couleurs) | Noémie | — |
+| Mode sombre | Noémie | — |
+| `onSaveInstanceState` (rotation d'écran) | Noémie | — |
+| Test E2E `DetailSeanceActivityTest` | Noémie | — |
+| `ProfilPresenter` + tests unitaires | Lawens | — |
+| `StatsPresenter` + tests unitaires | Lawens | — |
+| `ProfilActivity` — Écran 3a | Lawens | — |
+| `StatsActivity` — Écran 3b | Lawens | — |
+| `WorkoutSettings` (SharedPreferences) | Lawens | — |
+| Test E2E `StatsActivityTest` | Lawens | — |
+| Test E2E `ProfilActivityTest` | Lawens | — |
+| `README.md` + `rapport_iag.md` | Noémie | — |
+
+---
+
+## Gestion de version Git
+
+- Branche `main` protégée — aucun commit direct
+- Branches `feature/*` par tâche pour chaque membre
+- Merge requests obligatoires avec revue de code avant chaque fusion
+- Ridi : chef de projet, responsable des merges
+- Noémie + Lawens : revieweurs sur chaque MR
+- Tag `v1.0` à la remise finale

@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Ce fichier a été généré avec l'aide de l'IA (Claude, Anthropic) -->
+<com.google.android.material.card.MaterialCardView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginStart="8dp"
+    android:layout_marginEnd="8dp"
+    android:layout_marginBottom="8dp"
+    app:cardElevation="2dp"
+    app:cardCornerRadius="12dp"
+    app:cardBackgroundColor="@color/fond_carte"
+    app:strokeWidth="0dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:padding="14dp"
+        android:gravity="center_vertical">
+
+        <!-- Bordure gauche verte -->
+        <View
+            android:layout_width="4dp"
+            android:layout_height="52dp"
+            android:background="@color/vert_clair"
+            android:layout_marginEnd="14dp" />
+
+        <!-- Infos de la séance -->
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/txtNomSeance"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textSize="16sp"
+                android:textStyle="bold"
+                android:textColor="@color/texte_principal"
+                android:text="Nom de la séance" />
+
+            <TextView
+                android:id="@+id/txtDateSeance"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textSize="12sp"
+                android:textColor="@color/texte_secondaire"
+                android:layout_marginTop="3dp"
+                android:text="2026-04-30" />
+
+            <TextView
+                android:id="@+id/txtDureeSeance"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textSize="12sp"
+                android:textColor="@color/texte_secondaire"
+                android:layout_marginTop="2dp"
+                android:text="60 min" />
+
+        </LinearLayout>
+
+        <!-- Badge durée -->
+        <TextView
+            android:id="@+id/txtBadgeDuree"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:background="@drawable/badge_vert"
+            android:paddingStart="10dp"
+            android:paddingEnd="10dp"
+            android:paddingTop="4dp"
+            android:paddingBottom="4dp"
+            android:textSize="12sp"
+            android:textColor="@color/badge_texte"
+            android:textStyle="bold"
+            android:text="60 min" />
+
+    </LinearLayout>
+
+</com.google.android.material.card.MaterialCardView>
