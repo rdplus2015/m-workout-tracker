@@ -8,14 +8,13 @@ import androidx.test.espresso.assertion.ViewAssertions.matches
 import androidx.test.espresso.matcher.ViewMatchers.isDisplayed
 import androidx.test.espresso.matcher.ViewMatchers.withId
 import androidx.test.espresso.matcher.ViewMatchers.withText
-import androidx.test.ext.junit.rules.ActivityScenarioRule
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import androidx.test.core.app.ActivityScenario
 import androidx.test.platform.app.InstrumentationRegistry
 import com.crosemont.workouttracker.model.Seance
 import com.crosemont.workouttracker.model.database.WorkoutRepository
 import com.crosemont.workouttracker.view.DetailSeanceActivity
 import org.junit.Before
-import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 
@@ -35,34 +34,30 @@ class DetailSeanceActivityTest {
         seanceId = repository.insererSeance(seance)
     }
 
-    // La règle est initialisée après setUp — on utilise un Intent manuel
-    @get:Rule
-    val activityRule = ActivityScenarioRule<DetailSeanceActivity>(
-        Intent(
-            InstrumentationRegistry.getInstrumentation().targetContext,
-            DetailSeanceActivity::class.java
-        ).apply {
-            putExtra("SEANCE_ID", -1L)
-        }
-    )
-
     @Test
     fun ajouterUnExerciceEtVerifierAffichage() {
-        // Arrange : séance créée en setUp, activité lancée en mode création
+        // Arrange : lancer l'activité manuellement avec le vrai seanceId créé dans setUp
+        val context = InstrumentationRegistry.getInstrumentation().targetContext
+        val intent = Intent(context, DetailSeanceActivity::class.java).apply {
+            putExtra("SEANCE_ID", seanceId)
+        }
 
-        // Act : afficher le formulaire d'ajout d'exercice
-        onView(withId(R.id.btnAfficherFormulaireExercice)).perform(click())
+        ActivityScenario.launch<DetailSeanceActivity>(intent).use {
 
-        // Saisir les données de l'exercice
-        onView(withId(R.id.editNomExercice)).perform(replaceText("Squat"))
-        onView(withId(R.id.editSeries)).perform(replaceText("3"))
-        onView(withId(R.id.editRepetitions)).perform(replaceText("10"))
-        onView(withId(R.id.editPoidsExercice)).perform(replaceText("80"))
+            // Act : afficher le formulaire d'ajout d'exercice
+            onView(withId(R.id.btnAfficherFormulaireExercice)).perform(click())
 
-        // Valider l'exercice
-        onView(withId(R.id.btnValiderExercice)).perform(click())
+            // Saisir les données de l'exercice
+            onView(withId(R.id.editNomExercice)).perform(replaceText("Squat"))
+            onView(withId(R.id.editSeries)).perform(replaceText("3"))
+            onView(withId(R.id.editRepetitions)).perform(replaceText("10"))
+            onView(withId(R.id.editPoidsExercice)).perform(replaceText("80"))
 
-        // Assert : l'exercice apparaît dans le RecyclerView
-        onView(withText("Squat")).check(matches(isDisplayed()))
+            // Valider l'exercice
+            onView(withId(R.id.btnValiderExercice)).perform(click())
+
+            // Assert : l'exercice apparaît dans le RecyclerView
+            onView(withText("Squat")).check(matches(isDisplayed()))
+        }
     }
 }
