@@ -1,11 +1,10 @@
 package com.crosemont.workouttracker
 
-import android.content.Intent
 import androidx.test.espresso.Espresso.onView
 import androidx.test.espresso.assertion.ViewAssertions.matches
 import androidx.test.espresso.matcher.ViewMatchers.isDisplayed
 import androidx.test.espresso.matcher.ViewMatchers.withId
-import androidx.test.espresso.matcher.ViewMatchers.withSubstring
+import androidx.test.espresso.matcher.ViewMatchers.withText
 import androidx.test.ext.junit.rules.ActivityScenarioRule
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
@@ -13,6 +12,7 @@ import com.crosemont.workouttracker.model.DetailSeance
 import com.crosemont.workouttracker.model.Seance
 import com.crosemont.workouttracker.model.database.WorkoutRepository
 import com.crosemont.workouttracker.view.StatsActivity
+import org.hamcrest.Matchers.containsString
 import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
@@ -49,13 +49,11 @@ class StatsActivityTest {
 
     @Test
     fun verifierAffichageUnRM() {
-        // Arrange : séance avec Squat 80kg 10 reps insérée en setUp
+        // Assert : le RecyclerView est visible
+        onView(withId(R.id.recyclerStats)).check(matches(isDisplayed()))
 
-        // Act : StatsActivity est lancée automatiquement par la règle,
-        // chargerStats() est appelé dans onCreate
-
-        // Assert : le 1RM calculé (106) apparaît quelque part dans l'écran
-        // withSubstring est hors notes de cours — vérifie si le texte contient la sous-chaîne
-        onView(withSubstring("106")).check(matches(isDisplayed()))
+        // Assert : un TextView contenant "106" est affiché dans la liste
+        // containsString est de Hamcrest — vérifie une sous-chaîne dans un TextView
+        onView(withText(containsString("106"))).check(matches(isDisplayed()))
     }
 }
