@@ -1,10 +1,9 @@
 // Code généré à l'aide de Claude (Anthropic)
-// Tests unitaires du ProfilPresente
+// Tests unitaires du ProfilPresenter
 
 package com.crosemont.workouttracker.presenter
 
 import com.crosemont.workouttracker.contract.ProfilContract
-import com.crosemont.workouttracker.model.Profil
 import com.crosemont.workouttracker.model.database.WorkoutRepository
 import org.junit.Before
 import org.junit.Test
@@ -15,7 +14,6 @@ import org.mockito.kotlin.any
 import org.mockito.kotlin.never
 import org.mockito.kotlin.verify
 import org.mockito.kotlin.whenever
-
 
 @RunWith(MockitoJUnitRunner::class)
 class ProfilPresenterTest {
@@ -31,23 +29,44 @@ class ProfilPresenterTest {
     // Le VRAI présentateur qu'on teste
     private lateinit var presenter: ProfilPresenter
 
+    // IDs fictifs pour les boutons radio — le Presenter compare les IDs uniquement
+    private val ID_HOMME = 1
+    private val ID_FEMME = 2
+    private val ID_AUTRE = 3
+
     @Before
     fun setUp() {
         presenter = ProfilPresenter(mockVue, mockRepository)
     }
 
-    // Test 1 — poids = 0.0 → erreur affichée, repository jamais appelé
+    // Test 1 — poids = "0.0" → erreur affichée, repository jamais appelé
     @Test
     fun `sauvegarderProfil avec poids zero appelle afficherErreur et non repository`() {
-        presenter.sauvegarderProfil(nom = "Ridi", poids = 0.0, age = 25, sexe = "H")
+        presenter.sauvegarderProfil(
+            nom = "Ridi",
+            poidsTexte = "0.0",
+            dateNaissanceTexte = "2000-01-01",
+            sexeId = ID_HOMME,
+            idHomme = ID_HOMME,
+            idFemme = ID_FEMME,
+            idAutre = ID_AUTRE
+        )
         verify(mockVue).afficherErreur(any())
         verify(mockRepository, never()).insererOuMettreAJourProfil(any())
     }
 
-    // Test 2 — age = 0 → erreur affichée, repository jamais appelé
+    // Test 2 — date invalide → erreur affichée, repository jamais appelé
     @Test
-    fun `sauvegarderProfil avec age zero appelle afficherErreur`() {
-        presenter.sauvegarderProfil(nom = "Ridi", poids = 75.0, age = 0, sexe = "H")
+    fun `sauvegarderProfil avec date invalide appelle afficherErreur`() {
+        presenter.sauvegarderProfil(
+            nom = "Ridi",
+            poidsTexte = "75.0",
+            dateNaissanceTexte = "date-invalide",
+            sexeId = ID_HOMME,
+            idHomme = ID_HOMME,
+            idFemme = ID_FEMME,
+            idAutre = ID_AUTRE
+        )
         verify(mockVue).afficherErreur(any())
         verify(mockRepository, never()).insererOuMettreAJourProfil(any())
     }
@@ -55,7 +74,15 @@ class ProfilPresenterTest {
     // Test 3 — profil valide → sauvegardé et affiché
     @Test
     fun `sauvegarderProfil valide sauvegarde et affiche le profil`() {
-        presenter.sauvegarderProfil(nom = "Ridi", poids = 75.0, age = 25, sexe = "H")
+        presenter.sauvegarderProfil(
+            nom = "Ridi",
+            poidsTexte = "75.0",
+            dateNaissanceTexte = "2000-01-01",
+            sexeId = ID_HOMME,
+            idHomme = ID_HOMME,
+            idFemme = ID_FEMME,
+            idAutre = ID_AUTRE
+        )
         verify(mockRepository).insererOuMettreAJourProfil(any())
         verify(mockVue).afficherProfil(any())
     }
